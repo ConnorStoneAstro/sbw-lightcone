@@ -57,6 +57,10 @@ def relabel_figures():
                 fmt = axis.get_major_formatter()
                 if isinstance(fmt, (matplotlib.ticker.FixedFormatter, matplotlib.ticker.FuncFormatter)):
                     axis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda x, pos, f=fmt: sub(f(x, pos))))
+        # the shared code laid the figure out with the shorter "true" wording; lay it out again so the longer
+        # "published" tick labels are not clipped (only figures that used tight_layout, which leaves a placeholder)
+        if type(fig.get_layout_engine()).__name__ == "PlaceHolderLayoutEngine":
+            fig.tight_layout()
         return save(fig, *a, **k)
     matplotlib.figure.Figure.savefig = savefig
 

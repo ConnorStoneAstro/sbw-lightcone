@@ -1293,11 +1293,13 @@ outputs:
     description: >-
       dp02_agreement_matrix on DES: real SNe 4x3 (P_SBW of the published host > 0.5 / in [t, 0.5] / < t, or SBW
       hostless at flb_best < sbw_hostless_cut, against DLR = published / DLR another object / DLR hostless) and
-      the random-position 2x2 (SBW and DLR hostless or not).
+      the random-position 2x2 (SBW and DLR hostless or not). Drawn on rung 4 (published host usable) like
+      the simulation matrices; until 30 Nov 2026 the recipe lacked --survivors-only and the panel showed
+      all 1,623 SNe under a rung-4 title.
     inputs: [des_associations, des_random_associations, dp02_lib_script]
     decisions: [sbw_hostless_cut, p_true_threshold]
     recipe:
-      command: python src/des_run.py fig agreement_matrix --tier des --associations {inputs.des_associations} --random {inputs.des_random_associations} --hostless-cut {decisions.sbw_hostless_cut} --p-threshold {decisions.p_true_threshold} --output {output}
+      command: python src/des_run.py fig agreement_matrix --survivors-only --tier des --associations {inputs.des_associations} --random {inputs.des_random_associations} --hostless-cut {decisions.sbw_hostless_cut} --p-threshold {decisions.p_true_threshold} --output {output}
   - id: des_hostless_indicator
     type: figure
     format: pdf
