@@ -15,20 +15,20 @@
     "des_random_associations": "sha256:409e26565638a1fa54ca5fc1e5f9304088cf4746b7b2da22ea15156e5a6c0749",
     "des_sample": "sha256:a44667fe8e194246c9c8c08e0dc6f6900dbcad58d1660c9494318ed18c09e93b",
     "des_association_sweep": "sha256:0b20048b96eb8777bfae0b241aa97416f145114c3ccc647857996cba9717e07d",
-    "dp02_lib_script": "sha256:4fe83ac7b60985275197b7c6dff8b5f2d68938048c80c110d83d24f3a3a44e1d"
+    "dp02_lib_script": "sha256:7d9386d1ef4701e840ad11bccf161b79d43d911eb1c2f2f4fb1c05a6eee26613"
   },
-  "git_sha": "38033a0da73f686719ca3982bdc66664d9f21cd9",
-  "git_remote": "/global/cfs/cdirs/m1727/cstone/host_association/paper.git",
+  "git_sha": "5e2bc9ddd3148db46c3bb6ea9c4d06025177cb51",
+  "git_remote": "git@github.com:ConnorStoneAstro/sbw-lightcone.git",
   "lc_version": "0.5.0",
   "hermeticity": {
-    "mechanism": "none",
-    "fs": "open",
+    "mechanism": "landlock",
+    "fs": "declared",
     "network": "allowed",
-    "landlock_abi": null,
-    "exec_allowlist_version": null
+    "landlock_abi": 4,
+    "exec_allowlist_version": 1
   },
-  "started_at": "2026-11-04T20:54:21.408+00:00",
-  "finished_at": "2026-11-04T20:54:41.813+00:00",
+  "started_at": "2026-11-30T21:08:25.489+00:00",
+  "finished_at": "2026-11-30T21:08:34.636+00:00",
   "uv_version": "0.13.5",
   "image": null
 }
