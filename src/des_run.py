@@ -31,8 +31,8 @@ import dp02_lib as L   # noqa: E402
 from dp02_lib import HOSTLESS_CUT, P_TRUE, dlr_cols, prob_rows, sbw_hostless, sbw_success, wilson   # noqa: E402
 
 SWEEP_BANDS = "griz"
-WORDS = [("true host", "published host"), ("= true", "= published"),
-         ("DLR host wrong", "DLR host != published"), ("DLR recovery", "DLR = published"), (" truth", " published hosts"),
+WORDS = [("true host", "published host"), ("DLR host = true", "DLR host =\npublished"), ("= true", "= published"),
+         ("DLR host wrong", "DLR: another\nobject"), ("DLR recovery", "DLR = published"), (" truth", " published hosts"),
          ("Host recovery", "Agreement with the published host"), ("(true)", "(published)"), ("DP2", "DES-SN5YR"),
          ("real SNe", "DES SNe"), ("(no truth;", "(no reference;")]
 
