@@ -1,9 +1,9 @@
 # Fig 7. Rubin DP2 without a reference: SBW against DLR
 
 ## Outputs
-- `results/baseline/dp2_agreement_matrix.pdf` (content on this machine); made at commit `38033a0d` with `python src/dp2_fig.py agreement_matrix --associations results/baseline/dp2_associations.parquet --random results/baseline/dp2_random_associations.parquet --hostless-cut flb01 --p-threshold p005 --output results/baseline/dp2_agreement_matrix.pdf`
+- `results/baseline/dp2_agreement_matrix.pdf` (content on this machine); made at commit `a4299e50` with `python src/dp2_fig.py agreement_matrix --associations results/baseline/dp2_associations.parquet --random results/baseline/dp2_random_associations.parquet --hostless-cut flb01 --p-threshold p005 --output results/baseline/dp2_agreement_matrix.pdf`
   - decisions in the recipe: sbw_hostless_cut = flb01, p_true_threshold = p005
-- `results/baseline/dp2_disagreement_rate.json` (content on this machine); made at commit `38033a0d` with `python src/dp2_fig.py disagreement_rate --associations results/baseline/dp2_associations.parquet --sweep results/baseline/dp2_association_sweep.parquet --random results/baseline/dp2_random_associations.parquet --hostless-cut flb01 --p-threshold p005 --output results/baseline/dp2_disagreement_rate.json`
+- `results/baseline/dp2_disagreement_rate.json` (content on this machine); made at commit `a4299e50` with `python src/dp2_fig.py disagreement_rate --associations results/baseline/dp2_associations.parquet --sweep results/baseline/dp2_association_sweep.parquet --random results/baseline/dp2_random_associations.parquet --hostless-cut flb01 --p-threshold p005 --output results/baseline/dp2_disagreement_rate.json`
   - decisions in the recipe: sbw_hostless_cut = flb01, p_true_threshold = p005
 
 ## Sample
