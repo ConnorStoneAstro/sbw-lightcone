@@ -5,7 +5,7 @@
   "recipe": "python src/dp02_fig.py agreement_matrix --survivors-only --associations results/baseline/dp02_associations.parquet --random results/baseline/dp02_random_associations.parquet --hostless-cut flb01 --p-threshold p005 --output results/baseline/dp02_agreement_matrix.pdf",
   "definition_version": "sha256:0f9066a9de80a9529bdf71e67fe0f545472bdfe53e3665d862936544d3428459",
   "env_version": "sha256:46f8eaca660cd29fa092a65ea2e5d50b6fa392f4bc7207c967bb4a3d0b5cfd7b",
-  "data_version": "sha256:3feb6a432c0da0ecd2e4821fbbbd8edb16d99150be0d474e45daf8e1d07f3d5b",
+  "data_version": "sha256:82cfb2e160ec6150f8809bcb08b672024d5b83eb3c6ae10649d1fa7276c04387",
   "decisions": {
     "sbw_hostless_cut": "flb01",
     "p_true_threshold": "p005"
@@ -14,9 +14,9 @@
     "dp02_associations": "sha256:664c8ab4e380b5644c0ec53f0fb7bad0c11b9770b954f44f2f3b7f65d36ad027",
     "dp02_random_associations": "sha256:412a36b76fdd9e815fc46fa560e8413a1879986c2d498f25541ac15043fa9e60",
     "dp02_lib_script": "sha256:7d9386d1ef4701e840ad11bccf161b79d43d911eb1c2f2f4fb1c05a6eee26613",
-    "paper_style_script": "sha256:0d0cbac07dabe57ffc66e37df411b26e050ccb9e208fe58a167eb46d09cbfcdf"
+    "paper_style_script": "sha256:2e0ad96a13e51553ffea8de772dc798aed09a6daaa5a53faecdc104ee132be01"
   },
-  "git_sha": "75178f11fbfbba8973631b01cff09d41259c2ac2",
+  "git_sha": "a0e9ecff993e60c1fd8a763efd8c8ee028cfdcd4",
   "git_remote": "/global/cfs/cdirs/m1727/cstone/host_association/paper.git",
   "lc_version": "0.5.0",
   "hermeticity": {
@@ -26,8 +26,8 @@
     "landlock_abi": null,
     "exec_allowlist_version": null
   },
-  "started_at": "2026-12-01T16:22:54.616+00:00",
-  "finished_at": "2026-12-01T16:23:20.554+00:00",
+  "started_at": "2026-12-01T17:01:52.646+00:00",
+  "finished_at": "2026-12-01T17:02:18.519+00:00",
   "uv_version": "0.13.5",
   "image": null
 }
