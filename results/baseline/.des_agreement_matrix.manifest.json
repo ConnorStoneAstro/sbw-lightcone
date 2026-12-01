@@ -5,7 +5,7 @@
   "recipe": "python src/des_run.py fig agreement_matrix --survivors-only --tier des --associations results/baseline/des_associations.parquet --random results/baseline/des_random_associations.parquet --hostless-cut flb01 --p-threshold p005 --output results/baseline/des_agreement_matrix.pdf",
   "definition_version": "sha256:73271b35aea9abc3bdec60fdda5b69fbd7c8f93da23a8e4030cb81170994563a",
   "env_version": "sha256:46f8eaca660cd29fa092a65ea2e5d50b6fa392f4bc7207c967bb4a3d0b5cfd7b",
-  "data_version": "sha256:95739dc0bec5a1713e805da026566d280eba7a0493f80e48de002f797e07a8fd",
+  "data_version": "sha256:0a9f9f30057c3d34b9c9f202bb928e08ae6386ec003582e29e7693ca44925338",
   "decisions": {
     "sbw_hostless_cut": "flb01",
     "p_true_threshold": "p005"
@@ -15,9 +15,9 @@
     "des_random_associations": "sha256:409e26565638a1fa54ca5fc1e5f9304088cf4746b7b2da22ea15156e5a6c0749",
     "dp02_lib_script": "sha256:7d9386d1ef4701e840ad11bccf161b79d43d911eb1c2f2f4fb1c05a6eee26613",
     "des_run_script": "sha256:4ba9e0ff79d457e543070bd2162068e8a4ca2b13a931dd5a8ea6709dde9e12cb",
-    "paper_style_script": "sha256:0d0cbac07dabe57ffc66e37df411b26e050ccb9e208fe58a167eb46d09cbfcdf"
+    "paper_style_script": "sha256:2e0ad96a13e51553ffea8de772dc798aed09a6daaa5a53faecdc104ee132be01"
   },
-  "git_sha": "3056487a494d27a9bab27fe62f3ec059a2863f38",
+  "git_sha": "525e2518e3a94cae9bbdf41b68e1a7f10bd362e8",
   "git_remote": "git@github.com:ConnorStoneAstro/sbw-lightcone.git",
   "lc_version": "0.5.0",
   "hermeticity": {
@@ -27,8 +27,8 @@
     "landlock_abi": 4,
     "exec_allowlist_version": 1
   },
-  "started_at": "2026-12-01T16:20:11.078+00:00",
-  "finished_at": "2026-12-01T16:20:30.795+00:00",
+  "started_at": "2026-12-01T16:45:02.689+00:00",
+  "finished_at": "2026-12-01T16:45:16.624+00:00",
   "uv_version": "0.13.5",
   "image": null
 }
