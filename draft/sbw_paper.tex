@@ -12,6 +12,16 @@
 \usepackage[colorlinks,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
 \usepackage{lmodern}
 \usepackage{microtype}
+% journal macros used by the SciX BibTeX export
+\providecommand{\apj}{ApJ}
+\providecommand{\apjl}{ApJL}
+\providecommand{\apjs}{ApJS}
+\providecommand{\aj}{AJ}
+\providecommand{\mnras}{MNRAS}
+\providecommand{\aap}{A\&A}
+\providecommand{\aaps}{A\&AS}
+\providecommand{\pasp}{PASP}
+\providecommand{\pasj}{PASJ}
 \usepackage{draftwatermark}
 \DraftwatermarkOptions{text=PRELIMINARY, angle=55, color={[gray]{0.86}}, scale=0.36, fontsize=10cm}
 \setlength{\columnsep}{0.8cm}
@@ -173,7 +183,7 @@ No truth-match table exists for this simulation. We built one with the rule that
 \subsection{DES-SN5YR}
 \label{sec:des}
 
-The real-data test with a reference uses the 1,623 Type Ia supernovae of the DES five-year sample \citep{des5yr,sanchez2024} in its recalibrated release, each with a published host position \todo{cite the Dovekie recalibration paper}. The published host is itself a DLR assignment, made by DES on deep coadds of the supernova fields with $\dDLR \le 4$ inside $15\arcsec$ \citep{qu2024}. It is a reference and not truth, and because it was produced by DLR, the DLR column of our comparison is expected to be close to 100 per cent. What the test can show is whether SBW, run on a shallower public catalogue with SExtractor light models, reaches the same hosts.
+The real-data test with a reference uses the 1,623 Type Ia supernovae of the DES five-year sample \citep{des5yr,sanchez2024} in its recalibrated release, each with a published host position. We use the release that follows the Dovekie recalibration of the photometry \citep{popovic2026dovekie,popovic2026des}. The published host is itself a DLR assignment, made by DES on deep coadds of the supernova fields with $\dDLR \le 4$ inside $15\arcsec$ \citep{qu2024}. It is a reference and not truth, and because it was produced by DLR, the DLR column of our comparison is expected to be close to 100 per cent. What the test can show is whether SBW, run on a shallower public catalogue with SExtractor light models, reaches the same hosts.
 
 Candidates come from the DES DR2 coadd catalogue \citep{desdr2}. The published host position is matched to the nearest DR2 object within $1\arcsec$. A match exists for 1,609 supernovae. For 15 of these the matched object is classified as a point source and is removed by the first candidate cut, which leaves 1,594 supernovae with a usable published host.
 
@@ -197,9 +207,9 @@ A hostless statistic has to be tested on positions that have no host. On every d
 
 \begin{figure*}
 \centering
-\includegraphics[width=0.74\textwidth]{dp02_miss_accounting_fig.pdf}\\[4pt]
-\includegraphics[width=0.74\textwidth]{ou24_miss_accounting_fig.pdf}
-\caption{What the association does with every detectable supernova. \emph{Top:} DC2, 31,955 supernovae. \emph{Bottom:} OpenUniverse2024, 19,058. One stacked bar per method; the vertical axis is the fraction of the sample and is truncated at the bottom. From the bottom of each bar: hosted with the true host recovered (green; for SBW the true host has $\Psbw \ge 0.05$, for DLR it is the host chosen); hosted with a wrong host although the true host was available (red), which is the method's own failure; hosted with a wrong host because the true host was not in the object table (dark red), wrong by construction; rejected as hostless although the true host was available (light blue); rejected with the true host not in the object table (grey). Labels give the fraction of the sample and, for the two wrong-host outcomes, the fraction of the hosted supernovae in brackets. Under each bar: the hosted fraction and the contamination, the fraction of hosted supernovae whose host is wrong for either reason. The supernovae too faint to detect are not shown. Counts are in Table~\ref{tab:placement}.}
+\includegraphics[width=\textwidth]{dp02_miss_accounting_fig.pdf}\\[4pt]
+\includegraphics[width=\textwidth]{ou24_miss_accounting_fig.pdf}
+\caption{What the association does with every detectable supernova. \emph{Top:} DC2, 31,955 supernovae. \emph{Bottom:} OpenUniverse2024, 19,058. One stacked bar per method; the vertical axis is the fraction of the sample and is truncated at the bottom. From the bottom of each bar: hosted with the true host recovered (green; for SBW the true host has $\Psbw \ge 0.05$, for DLR it is the host chosen); hosted with a wrong host although the true host was available (red), which is the method's own failure; hosted with a wrong host because the true host was not in the object table (dark red), wrong by construction; rejected as hostless although the true host was available (light blue); rejected with the true host not in the object table (grey). Labels give the fraction of the sample and, for the two wrong-host outcomes, the fraction of the hosted supernovae in brackets. Under each bar: the fraction assigned a host and the contamination, the fraction of hosted supernovae whose host is wrong for either reason. The supernovae too faint to detect are not shown. Counts are in Table~\ref{tab:placement}.}
 \label{fig:placement}
 \end{figure*}
 
@@ -251,9 +261,9 @@ Removing the point-source cut returns some hosts and costs little (Appendix~\ref
 
 \begin{figure*}
 \centering
-\includegraphics[width=0.74\textwidth]{dp02_calibration.pdf}\\[4pt]
-\includegraphics[width=0.74\textwidth]{ou24_calibration.pdf}
-\caption{Reliability of $\Psbw$ at the level of individual candidates. \emph{Top:} DC2, 30,023 supernovae. \emph{Bottom:} OpenUniverse2024, 15,261. The supernovae are those that SBW keeps as hosted and whose true host is usable; every candidate of theirs with $\Psbw > 0.001$ is binned by its probability. \emph{Upper panels:} the fraction of candidates in each bin that are the true host against the mean $\Psbw$ of the bin, on logarithmic axes over the full range (left) and on linear axes above 0.5 (right); a calibrated probability lies on the dashed line. Error bars are 68 per cent Wilson intervals. \emph{Lower panels:} the number of candidates (grey) and of true hosts (blue) per bin. The calibration error quoted in each panel is the probability mass per supernova that falls in the wrong bin, $\sum_{\rm bins} |N_{\rm true} - \sum \Psbw| / N_{\rm SN}$.}
+\includegraphics[width=\textwidth]{dp02_calibration.pdf}\\[4pt]
+\includegraphics[width=\textwidth]{ou24_calibration.pdf}
+\caption{Reliability of $\Psbw$ at the level of individual candidates. \emph{Top:} DC2, 30,023 supernovae. \emph{Bottom:} OpenUniverse2024, 15,261. The supernovae are those that SBW keeps as hosted and whose true host is usable; every candidate of theirs with $\Psbw > 0.001$ is binned by its probability. \emph{Upper panels:} the fraction of candidates in each bin that are the true host against the mean $\Psbw$ of the bin, on logarithmic axes over the full range (left) and on linear axes above 0.5 (right); a calibrated probability lies on the dashed line. Error bars are 68 per cent Wilson intervals. \emph{Lower panels:} the number of candidates (grey) and of true hosts (blue) per bin. The calibration error quoted in the left panels is the probability mass per supernova that falls in the wrong bin, $\sum_{\rm bins} |N_{\rm true} - \sum \Psbw| / N_{\rm SN}$.}
 \label{fig:reliability}
 \end{figure*}
 
@@ -270,9 +280,9 @@ On DES, with the published host in place of truth, the same construction gives a
 
 \begin{figure*}
 \centering
-\includegraphics[width=0.82\textwidth]{dp02_agreement_matrix.pdf}\\[4pt]
-\includegraphics[width=0.82\textwidth]{ou24_agreement_matrix.pdf}
-\caption{SBW against DLR on the usable-host subset. \emph{Top:} DC2, 30,642 supernovae. \emph{Bottom:} OpenUniverse2024, 15,851. \emph{Left panels:} rows are the SBW outcome, namely $\Psbw$ of the true host above 0.5, between 0.05 and 0.5, below 0.05 (the true host is excluded from the credible set), or a hostless call; columns are the DLR outcome, namely the true host chosen, another object chosen, or a hostless call. Each cell gives the number of supernovae and the percentage of the subset. \emph{Right panels:} the same hostless rules applied to the random positions, where ``no host'' is the correct answer for both methods. The panel titles carry the internal labels of the analysis: ``cat1 + cat2 (rung 4)'' is the usable-host subset.}
+\includegraphics[width=\textwidth]{dp02_agreement_matrix.pdf}\\[4pt]
+\includegraphics[width=\textwidth]{ou24_agreement_matrix.pdf}
+\caption{SBW against DLR on the usable-host subset. \emph{Top:} DC2, 30,642 supernovae. \emph{Bottom:} OpenUniverse2024, 15,851. \emph{Left panels:} rows are the SBW outcome, namely $\Psbw$ of the true host above 0.5, between 0.05 and 0.5, below 0.05 (the true host is excluded from the credible set), or a hostless call; columns are the DLR outcome, namely the true host chosen, another object chosen, or a hostless call. Each cell gives the number of supernovae and the percentage of the subset. \emph{Right panels:} the same hostless rules applied to the random positions, where a hostless call is the correct answer for both methods. Shading follows the percentage.}
 \label{fig:matrix}
 \end{figure*}
 
@@ -292,7 +302,7 @@ Recovery by either method falls with the angular separation between the supernov
 \begin{figure*}
 \centering
 \includegraphics[width=\textwidth]{ou24_dp02_comparison.pdf}
-\caption{Recovery at fixed host magnitude on the two simulations, on the usable-host subsets. \emph{Left:} DC2 (solid) and OpenUniverse2024 at all redshifts (dashed): the mean $\Psbw$ of the true host (blue) and the fraction of supernovae for which DLR chooses the true host (orange), in bins of the true host's $r$ magnitude, with 68 per cent bands. The grey curves are the fraction of sample hosts in each bin that are usable, which is the selection function of the catalogue. \emph{Centre:} the same with OpenUniverse2024 restricted to redshift below one, the range DC2 covers. \emph{Right:} the distributions of true host magnitude. The text in the panels gives OpenUniverse2024 reweighted to the DC2 host-magnitude distribution, and both simulations for hosts brighter than $r = 24$.}
+\caption{Recovery at fixed host magnitude on the two simulations, on the usable-host subsets; DC2 is drawn solid and OpenUniverse2024 dashed. \emph{(a)} The mean $\Psbw$ of the true host (blue) and the fraction of supernovae for which DLR chooses the true host (orange), in bins of the true host's $r$ magnitude, with 68 per cent bands. The grey curves are the fraction of sample hosts in each bin that are usable, which is the selection function of the catalogue. \emph{(b)} The distributions of true host magnitude. Restricting OpenUniverse2024 to redshift below one, the range DC2 covers, removes 85 of its 15,851 supernovae and changes neither panel visibly.}
 \label{fig:hostmag}
 \end{figure*}
 
@@ -394,7 +404,7 @@ On DP2, 14 per cent of the transients are hostless under SBW and 15 per cent und
 
 \begin{figure*}
 \centering
-\includegraphics[width=0.82\textwidth]{des_agreement_matrix.pdf}
+\includegraphics[width=\textwidth]{des_agreement_matrix.pdf}
 \caption{SBW and DLR against the published DES-SN host, in the layout of Fig.~\ref{fig:matrix}. \emph{Left:} the 1,594 supernovae whose published host is a usable DES DR2 object. Rows are the SBW outcome: $\Psbw$ of the published host above 0.5, between 0.05 and 0.5, below 0.05, or a hostless call. Columns are the DLR outcome: the published host chosen, another object chosen, or a hostless call. \emph{Right:} the 16,230 random positions. The published host is a DLR assignment made by DES on deeper images, so this figure shows agreement, not recovery.}
 \label{fig:des}
 \end{figure*}
@@ -413,13 +423,13 @@ The result does not depend on band or light model. In each of $g$, $r$, $i$ and 
 \begin{figure*}
 \centering
 \includegraphics[width=\textwidth]{dp2_agreement_matrix.pdf}
-\caption{SBW against DLR on the 690 DP2 transients, for which no reference host exists. \emph{(a)} Rows are the SBW outcome scored against the DLR host: $\Psbw$ of the DLR host above 0.5, between 0.05 and 0.5, below 0.05, or an SBW hostless call; columns are whether DLR assigns a host. Where DLR assigns none the first three rows merge into ``SBW assigns a host''. \emph{(b)} The two-by-two table of hosted and hostless calls. \emph{(c)} The same for the 6,900 random positions, where ``no host'' is correct.}
+\caption{SBW against DLR on the 690 DP2 transients, for which no reference host exists. \emph{(a)} Rows are the SBW outcome scored against the DLR host: $\Psbw$ of the DLR host above 0.5, between 0.05 and 0.5, below 0.05, or an SBW hostless call; columns are whether DLR assigns a host. Where DLR assigns none the first three rows merge into one cell. \emph{(b)} The two-by-two table of hosted and hostless calls. \emph{(c)} The same for the 6,900 random positions, where a hostless call is correct.}
 \label{fig:dp2}
 \end{figure*}
 
 \begin{figure*}
 \centering
-\includegraphics[width=0.78\textwidth]{dp2_band_consistency.pdf}
+\includegraphics[width=\textwidth]{dp2_band_consistency.pdf}
 \caption{Stability of the association on DP2 across bands and light models, 690 transients. \emph{(a)} Fraction of transients, hosted in both bands, whose host differs from the $r$-band host, for the SBW most probable candidate with each light model (blue) and for DLR (orange). \emph{(b)} The SBW and DLR outcomes of Fig.~\ref{fig:dp2} recomputed in each band with the exponential model. \emph{(c)} Fraction of transients called hostless per band by SBW with each light model and by DLR. \emph{(d)} Fraction of transients, hosted under both light models, for which two light models give the same most probable candidate. This figure concerns the most probable candidate because it asks whether the answer moves, not whether it is right.}
 \label{fig:dp2bands}
 \end{figure*}
@@ -514,7 +524,9 @@ We tested surface-brightness-weighted host association on two simulations and tw
 
 
 \section*{Acknowledgements}
-\todo{Acknowledgements: Y.-J. Kang for the DELIGHT predictions on the deep-drilling-field transients; the working group that assembled the DP2 candidate samples; DESC, OpenUniverse, DES and Rubin data acknowledgements; NERSC allocation m1727.} The analysis was specified and run as a Lightcone project (Appendix~\ref{app:repro}).
+The analysis in this paper was carried out in large part by Claude, an AI model made by Anthropic (most recently Claude Fable~5.2), working through the Claude Code tool under the direction of the author. Claude was instrumental at every stage: it wrote the analysis code, specified and ran the pipeline on the simulations and the real data, including the runs at NERSC, found and corrected errors in catalogue conventions and in its own earlier results, produced the figures and tables, checked the numbers quoted in the text against the recorded outputs, and wrote the first draft of this manuscript. The author set the questions, made the methodological choices recorded in Table~\ref{tab:config}, and is responsible for the content.
+
+\todo{Remaining acknowledgements: Y.-J. Kang for the DELIGHT predictions on the deep-drilling-field transients; the working group that assembled the DP2 candidate samples; DESC, OpenUniverse, DES and Rubin data acknowledgements; NERSC allocation m1727.} The analysis was specified and run as a Lightcone project (Appendix~\ref{app:repro}).
 
 \bibliographystyle{unsrtnat}
 \bibliography{sbw_paper}
@@ -535,7 +547,7 @@ The ParSNIP selection contains 7,823 transients. For 74 per cent of them the pre
 \begin{figure*}
 \centering
 \includegraphics[width=\textwidth]{dp2_cross_method_matrix.pdf}
-\caption{SBW, DLR and DELIGHT on the 2,601 cleaned deep-drilling-field transients. \emph{First three panels:} for each pair of methods, the two-by-two table of hosted and hostless calls, with the cell in which both assign a host divided into agreement and disagreement. For the two pairs involving SBW, agreement means that the other method's host is in the SBW credible set ($\Psbw \ge 0.05$); for DLR against DELIGHT it means the same object. The title of each panel gives the agreement among transients hosted by both. \emph{Right:} the SBW outcome for the DELIGHT object, over the 2,167 transients whose DELIGHT position matched a DP2 object: $\Psbw$ above 0.5, between 0.05 and 0.5, below 0.05, or an SBW hostless call.}
+\caption{SBW, DLR and DELIGHT on the 2,601 cleaned deep-drilling-field transients. \emph{First three panels:} for each pair of methods, the two-by-two table of hosted and hostless calls, with the cell in which both assign a host divided into agreement and disagreement. For the two pairs involving SBW, agreement means that the other method's host is in the SBW credible set ($\Psbw \ge 0.05$); for DLR against DELIGHT it means the same object. The agreement among transients hosted by both is given in Table~\ref{tab:delight}. \emph{Right:} the SBW outcome for the DELIGHT object, over the 2,167 transients whose DELIGHT position matched a DP2 object: $\Psbw$ above 0.5, between 0.05 and 0.5, below 0.05, or an SBW hostless call.}
 \label{fig:delight}
 \end{figure*}
 
@@ -566,8 +578,8 @@ What those compact sources are is not settled by this comparison. They survived 
 
 \begin{figure*}
 \centering
-\includegraphics[width=0.8\textwidth,page=1]{dp2_delight_gallery.pdf}
-\caption{Twelve deep-drilling-field transients, drawn at random with a fixed seed from the 282 for which SBW and DELIGHT both assign a host and the most probable SBW candidate is not the DELIGHT object. DP2 $r$-band coadd cutouts, $30\arcsec$ on a side, north up and east left. Red cross: transient. Solid blue circle and ellipse: the most probable SBW candidate and its half-light ellipse. Faded blue: the other members of the SBW credible set, each with its probability. Orange square and dashed ellipse: the DLR host and its moment ellipse. Purple star: the DELIGHT position. Green triangle: the DELIGHT-SEx position. Ellipses are drawn at four times their axes. The panel titles are the internal labels of the analysis.}
+\includegraphics[width=\textwidth,page=1]{dp2_delight_gallery.pdf}
+\caption{Twelve deep-drilling-field transients, drawn at random with a fixed seed from the 282 for which SBW and DELIGHT both assign a host and the most probable SBW candidate is not the DELIGHT object. DP2 $r$-band coadd cutouts, $30\arcsec$ on a side, north up and east left. Red cross: transient. Solid blue circle and ellipse: the most probable SBW candidate and its half-light ellipse. Faded blue: the other members of the SBW credible set, each with its probability. Orange square and dashed ellipse: the DLR host and its moment ellipse. Purple star: the DELIGHT position. Green triangle: the DELIGHT-SEx position. Ellipses are drawn at four times their axes. GALLERYTITLE-DELIGHT}
 \label{fig:gallerydelight}
 \end{figure*}
 
@@ -579,7 +591,7 @@ What those compact sources are is not settled by this comparison. They survived 
 \begin{figure*}
 \centering
 \includegraphics[width=\textwidth,page=1]{dp02_pa_mirror.pdf}
-\caption{DC2 placed its supernovae on the mirror image of each rendered host. \emph{Left:} for 609 elongated hosts (axis ratio below 0.5 in truth and in the measured moments) with the supernova beyond one half-light radius, the distribution of the angle between the supernova offset and the host major axis, taking the major axis from the pipeline moments of the rendered galaxy (orange), from the mirrored moments (blue), and from the truth catalogue (dotted). The legend gives the mean of $\cos 2\Delta$ for each. \emph{Right:} six examples. Dotted ellipse: the truth ellipse at the truth position angle. Orange: the ellipse measured on the image. Red cross: the supernova.}
+\caption{DC2 placed its supernovae on the mirror image of each rendered host. \emph{Left:} for 609 elongated hosts (axis ratio below 0.5 in truth and in the measured moments) with the supernova beyond one half-light radius, the distribution of the angle between the supernova offset and the host major axis, taking the major axis from the pipeline moments of the rendered galaxy (orange), from the mirrored moments (blue), and from the truth catalogue (dotted). The legend gives the mean of $\cos 2\Delta$ for each. \emph{Right:} six examples. Dotted ellipse: the truth ellipse at the truth position angle. Orange: the ellipse measured on the image. Red cross: the supernova. Panel titles give the truth half-light radius and axis ratio of the host.}
 \label{fig:mirror}
 \end{figure*}
 
@@ -591,9 +603,9 @@ For association this costs little, because both methods use the rendered image a
 
 \begin{figure*}
 \centering
-\includegraphics[width=0.86\textwidth]{dp02_offset_diagnostic.pdf}\\[4pt]
-\includegraphics[width=0.86\textwidth]{ou24_offset_diagnostic.pdf}
-\caption{Failure rates against the offset of the supernova from its host in units of the host's truth half-light radius, on the usable-host subsets. \emph{Upper block:} DC2. \emph{Lower block:} OpenUniverse2024. In each block the top row is bulge-dominated hosts and the middle row disc-dominated hosts; the three columns measure the elliptical offset in units of the bulge radius, the disc radius and the radius of the dominant component. Curves: SBW excludes the true host ($\Psbw < 0.05$; thin blue), DLR is wrong or hostless (orange), both of these (black), and SBW calls the supernova hostless (dotted). The bottom row gives the number of supernovae per bin. The sample ends at three half-light radii of the dominant component by construction.}
+\includegraphics[width=\textwidth]{dp02_offset_diagnostic.pdf}\\[4pt]
+\includegraphics[width=\textwidth]{ou24_offset_diagnostic.pdf}
+\caption{Failure rates against the offset of the supernova from its host in units of the host's truth half-light radius, on the usable-host subsets. \emph{Upper block:} DC2. \emph{Lower block:} OpenUniverse2024. In each block the top row is bulge-dominated hosts and the middle row disc-dominated hosts; the three columns measure the elliptical offset in units of the bulge radius, the disc radius and the radius of the dominant component. Curves: the true host is not in the SBW credible set (blue), the DLR host is not the true host, which includes DLR hostless calls (orange), both of these (black), and SBW calls the supernova hostless (dotted). The bottom row gives the number of supernovae per bin for bulge-dominated (brown) and disc-dominated (blue) hosts. The sample ends at three half-light radii of the dominant component by construction.}
 \label{fig:offsets}
 \end{figure*}
 
@@ -615,37 +627,37 @@ Several catalogue columns do not mean what their names suggest, and an associati
 
 \begin{figure*}
 \centering
-\includegraphics[width=0.8\textwidth]{dp02_credible_set.pdf}\\[4pt]
-\includegraphics[width=0.8\textwidth]{ou24_credible_set.pdf}
+\includegraphics[width=\textwidth]{dp02_credible_set.pdf}\\[4pt]
+\includegraphics[width=\textwidth]{ou24_credible_set.pdf}
 \caption{SBW credible sets on DC2 (top) and OpenUniverse2024 (bottom). \emph{(a)} Against the threshold $t$ that defines the set (candidates with $\Psbw > t$): the fraction of supernovae whose true host is in the set, on the usable-host subset (solid) and on the whole sample (dashed), and the mean number of candidates in the set (dotted, right axis). Vertical lines mark $t = 0.01$ and $0.05$. \emph{(b)} Coverage against mean set size as $t$ varies (line), with $t = 0.01$, $t = 0.05$ and the knee of the curve marked, and the coverage of the one, two and three most probable candidates (diamonds).}
 \label{fig:credible}
 \end{figure*}
 
 \begin{figure*}
 \centering
-\includegraphics[width=0.88\textwidth]{dp02_calibration_by_profile.pdf}\\[4pt]
-\includegraphics[width=0.88\textwidth]{ou24_calibration_by_profile.pdf}
+\includegraphics[width=\textwidth]{dp02_calibration_by_profile.pdf}\\[4pt]
+\includegraphics[width=\textwidth]{ou24_calibration_by_profile.pdf}
 \caption{Reliability of $\Psbw$ for the three light models of Table~\ref{tab:profiles}, in the manner of the left panels of Fig.~\ref{fig:reliability}. \emph{Top:} DC2. \emph{Bottom:} OpenUniverse2024. Left to right: exponential, de Vaucouleurs, Gaussian. The model whose profile matches the dominant host population lies on the one-to-one line: de Vaucouleurs on DC2, exponential on OpenUniverse2024.}
 \label{fig:calprofile}
 \end{figure*}
 
 \begin{figure*}
 \centering
-\includegraphics[width=0.47\textwidth]{dp02_band_dependence.pdf}\hfill
-\includegraphics[width=0.47\textwidth]{ou24_band_dependence.pdf}
-\caption{Dependence on band, for supernovae whose true host has a usable light model in all six bands. \emph{Left:} DC2, 30,230 supernovae. \emph{Right:} OpenUniverse2024, 11,034. Blue: mean $\Psbw$ of the true host (solid) and the fraction with the true host in the credible set (dashed). Orange: fraction for which DLR chooses the true host. Grey: fraction for which the DLR host is in the SBW credible set. Purple: fraction whose most probable SBW candidate differs from the $r$-band one.}
+\includegraphics[width=0.485\textwidth]{dp02_band_dependence.pdf}\hfill
+\includegraphics[width=0.485\textwidth]{ou24_band_dependence.pdf}
+\caption{Dependence on band, for supernovae whose true host has a usable light model in all six bands. \emph{Left:} DC2, 30,230 supernovae. \emph{Right:} OpenUniverse2024, 11,034. Blue: mean $\Psbw$ of the true host (solid) and the fraction with the true host in the credible set (dashed). Orange: fraction for which DLR chooses the true host. Grey: fraction for which the DLR host is in the SBW credible set. \emph{Lower panels:} fraction whose most probable SBW candidate differs from the $r$-band one.}
 \label{fig:bands}
 \end{figure*}
 
 \begin{figure*}
 \centering
-\includegraphics[width=0.32\textwidth]{dp02_recovery_vs_separation.pdf}\hfill
-\includegraphics[width=0.32\textwidth]{dp02_recovery_vs_host_mag.pdf}\hfill
-\includegraphics[width=0.32\textwidth]{dp02_recovery_vs_redshift.pdf}\\[4pt]
-\includegraphics[width=0.32\textwidth]{ou24_recovery_vs_separation.pdf}\hfill
-\includegraphics[width=0.32\textwidth]{ou24_recovery_vs_host_mag.pdf}\hfill
-\includegraphics[width=0.32\textwidth]{ou24_recovery_vs_redshift.pdf}
-\caption{Recovery on the usable-host subsets against the angular separation of the supernova from its host (left), the true host magnitude (centre) and redshift (right). \emph{Top:} DC2. \emph{Bottom:} OpenUniverse2024. Blue: mean $\Psbw$ of the true host (solid) and the fraction with the true host in the credible set (dashed). Orange: fraction for which DLR chooses the true host. Dotted: fraction for which the DLR host is in the SBW credible set. Bands are 68 per cent intervals. Lower panels give the number of supernovae per bin.}
+\includegraphics[width=0.485\textwidth]{dp02_recovery_vs_separation.pdf}\hfill
+\includegraphics[width=0.485\textwidth]{ou24_recovery_vs_separation.pdf}\\[2pt]
+\includegraphics[width=0.485\textwidth]{dp02_recovery_vs_host_mag.pdf}\hfill
+\includegraphics[width=0.485\textwidth]{ou24_recovery_vs_host_mag.pdf}\\[2pt]
+\includegraphics[width=0.485\textwidth]{dp02_recovery_vs_redshift.pdf}\hfill
+\includegraphics[width=0.485\textwidth]{ou24_recovery_vs_redshift.pdf}
+\caption{Recovery on the usable-host subsets against the angular separation of the supernova from its host (top), the true host magnitude (middle) and redshift (bottom). \emph{Left:} DC2. \emph{Right:} OpenUniverse2024. Blue: mean $\Psbw$ of the true host (solid) and the fraction with the true host in the credible set (dashed). Orange: fraction for which DLR chooses the true host. Dotted: fraction for which the DLR host is in the SBW credible set. Bands are 68 per cent intervals. The lower part of each panel gives the number of supernovae per bin.}
 \label{fig:recoveryvs}
 \end{figure*}
 
@@ -658,8 +670,8 @@ Several catalogue columns do not mean what their names suggest, and an associati
 
 \begin{figure*}
 \centering
-\includegraphics[width=0.8\textwidth]{dp2_p_top_host.pdf}
-\caption{How decisive SBW is on real data. \emph{(a)} Distribution of the probability of the most probable candidate, for the DP2 transients that SBW hosts (blue), the DP2 random positions it hosts (grey) and the DC2 supernovae it hosts (dashed). \emph{(b)} Mean size of the credible set against its threshold for the same three groups; the vertical line marks the knee of the DC2 coverage curve.}
+\includegraphics[width=\textwidth]{dp2_p_top_host.pdf}
+\caption{How decisive SBW is on real data. \emph{(a)} Distribution of the probability of the most probable candidate, for the DP2 transients to which SBW assigns a host (blue), the DP2 random positions to which it assigns one (grey) and the DC2 supernovae to which it assigns one (dashed); the legend gives the number in each group. \emph{(b)} Mean size of the credible set against its threshold for the same three groups; the vertical line marks the knee of the DC2 coverage curve.}
 \label{fig:ptop}
 \end{figure*}
 
@@ -693,14 +705,14 @@ Table~\ref{tab:extnone} repeats the placement accounting of Section~\ref{sec:pla
 
 \begin{figure*}
 \centering
-\includegraphics[width=0.8\textwidth,page=2]{dp02_disagreement_gallery.pdf}
-\caption{Twelve DC2 supernovae, drawn at random with a fixed seed from the 304 in the sample whose true host is a usable candidate and is excluded by SBW ($\Psbw < 0.05$). DP0.2 $r$-band coadd cutouts, $30\arcsec$ on a side, north up and east left. Red cross: supernova. Grey plus: position of the true host. Black diamond and grey hexagon: the catalogue objects that the two truth matchers assign to the host. Solid blue circle: the most probable SBW candidate. Faded blue circles: other members of the credible set with their probabilities. Orange square: the DLR host. In nearly every panel the supernova lies on a compact object several arcseconds from a larger true host, and both methods choose the compact object. The panel titles are the internal labels of the analysis.}
+\includegraphics[width=\textwidth,page=2]{dp02_disagreement_gallery.pdf}
+\caption{Twelve DC2 supernovae, drawn at random with a fixed seed from the 304 in the sample whose true host is a usable candidate and is excluded by SBW ($\Psbw < 0.05$). DP0.2 $r$-band coadd cutouts, $30\arcsec$ on a side, north up and east left. Red cross: supernova. Grey plus: position of the true host. Black diamond and grey hexagon: the catalogue objects that the two truth matchers assign to the host. Solid blue circle: the most probable SBW candidate. Faded blue circles: other members of the credible set with their probabilities. Orange square: the DLR host. In nearly every panel the supernova lies on a compact object several arcseconds from a larger true host, and both methods choose the compact object. GALLERYTITLE-DC2}
 \label{fig:gallerydc2}
 \end{figure*}
 
 \begin{figure*}
 \centering
-\includegraphics[width=0.8\textwidth,page=1]{dp2_disagreement_gallery.pdf}
+\includegraphics[width=\textwidth,page=1]{dp2_disagreement_gallery.pdf}
 \caption{DP2 transients on which SBW and DLR differ. \emph{Top row and first panel of the second:} the three transients for which both assign a host and the most probable SBW candidate is not the DLR host, followed by the five that SBW calls hostless and DLR does not. \emph{Remaining panels:} four of the eleven that DLR calls hostless and SBW does not. Symbols as in Fig.~\ref{fig:gallerydelight}, with a green triangle for the most probable SBW candidate in another band where it differs. Ellipses are drawn at four times their axes, so the dashed DLR ellipse is the boundary $\dDLR = 4$.}
 \label{fig:gallerydp2}
 \end{figure*}
