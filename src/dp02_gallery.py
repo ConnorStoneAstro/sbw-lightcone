@@ -488,7 +488,8 @@ def render(cases: pd.DataFrame, images: dict, errors: dict, args):
             draw_panel(ax, case, images.get(key), errors.get(key), names, styles, args.size, args, title)
         for ax in axes.flat[len(views):]:
             ax.axis("off")
-        fig.legend(handles=handles, loc="outside lower center", ncol=len(handles), fontsize=9.5, frameon=False)
+        fig.legend(handles=handles, loc="outside lower center", fontsize=9, frameon=False,
+                   ncol=len(handles) if len(handles) <= 4 else int(np.ceil(len(handles) / 2)))   # two rows: one row is clipped
         if pdf:
             pdf.savefig(fig, dpi=args.dpi)
         else:
