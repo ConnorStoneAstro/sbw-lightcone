@@ -2,10 +2,10 @@
   "schema_version": 1,
   "output_id": "ou24_band_dependence",
   "universe_id": "ext_none",
-  "recipe": "python src/dp02_sweep.py band_dependence --sample results/ext_none/ou24_sample.parquet --candidates results/ext_none/ou24_candidates.parquet --profile exponential --search-radius r30 --dlr-max d4 --dlr-radius moments --extendedness none --candidate-quality none --p-threshold p005 --output results/ext_none/ou24_band_dependence.pdf",
-  "definition_version": "sha256:7b43e6325bdfde5d92bf02b860448375cd31e0db8002cb03ed73e0a579bea8eb",
+  "recipe": "python src/dp02_sweep.py band_dependence --tier ou24 --sample results/ext_none/ou24_sample.parquet --candidates results/ext_none/ou24_candidates.parquet --profile exponential --search-radius r30 --dlr-max d4 --dlr-radius moments --extendedness none --candidate-quality none --p-threshold p005 --output results/ext_none/ou24_band_dependence.pdf",
+  "definition_version": "sha256:a7411a6a33a36d58b0320b7a74906fad4d897664abcd743aac0dcda1a42ab3a5",
   "env_version": "sha256:46f8eaca660cd29fa092a65ea2e5d50b6fa392f4bc7207c967bb4a3d0b5cfd7b",
-  "data_version": "sha256:b213989fa54f7d009df8e27ffec768a46ead98377a53bc7dfde8a3dc12c7ac36",
+  "data_version": "sha256:a8732a1a8d4d6997f186609d25cff34c80596fab16fe6e333b8bd30cb61052a1",
   "decisions": {
     "sbw_profile": "exponential",
     "search_radius": "r30",
@@ -17,9 +17,10 @@
   },
   "input_versions": {
     "ou24_sample": "sha256:e40f0552d6965a6a040e50c90522659f3dfe8a90b386591970606276c17b3ffd",
-    "ou24_candidates": "sha256:21ff2f3748a262604fb39858c0a12361e3cc8cb93713266d32677a52b678ab24"
+    "ou24_candidates": "sha256:21ff2f3748a262604fb39858c0a12361e3cc8cb93713266d32677a52b678ab24",
+    "paper_style_script": "sha256:2e0ad96a13e51553ffea8de772dc798aed09a6daaa5a53faecdc104ee132be01"
   },
-  "git_sha": "38033a0da73f686719ca3982bdc66664d9f21cd9",
+  "git_sha": "b0019f590ac45e06980e0b1f33aaa9e1060e34f0",
   "git_remote": "/global/cfs/cdirs/m1727/cstone/host_association/paper.git",
   "lc_version": "0.5.0",
   "hermeticity": {
@@ -29,8 +30,8 @@
     "landlock_abi": null,
     "exec_allowlist_version": null
   },
-  "started_at": "2026-11-04T20:12:03.276+00:00",
-  "finished_at": "2026-11-04T20:15:21.910+00:00",
+  "started_at": "2026-12-01T17:40:20.840+00:00",
+  "finished_at": "2026-12-01T17:43:52.019+00:00",
   "uv_version": "0.13.5",
   "image": null
 }
