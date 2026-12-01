@@ -5,15 +5,15 @@
   "recipe": "python src/des_run.py fig agreement_vs_ddlr --tier des --associations results/baseline/des_associations.parquet --p-threshold p005 --output results/baseline/des_agreement_vs_ddlr.pdf",
   "definition_version": "sha256:d75b9381ede25aa19b44be9dc1d42857615ccb266d3688ed6aa5a0428d5a30c5",
   "env_version": "sha256:46f8eaca660cd29fa092a65ea2e5d50b6fa392f4bc7207c967bb4a3d0b5cfd7b",
-  "data_version": "sha256:4c0b6d032663eb14fc76d42dd6c0f73700da0839c63a3d641cc0d3903e7a1eeb",
+  "data_version": "sha256:017be88ab4879e3b812485293211528a6ef344f609d6e7fe2af54c89deb7d71c",
   "decisions": {
     "p_true_threshold": "p005"
   },
   "input_versions": {
     "des_associations": "sha256:2c44ceb2fa70ad3b2e594cee3f4936271fd311ae649a477658e5a5485d921f64",
-    "paper_style_script": "sha256:0d0cbac07dabe57ffc66e37df411b26e050ccb9e208fe58a167eb46d09cbfcdf"
+    "paper_style_script": "sha256:2e0ad96a13e51553ffea8de772dc798aed09a6daaa5a53faecdc104ee132be01"
   },
-  "git_sha": "3056487a494d27a9bab27fe62f3ec059a2863f38",
+  "git_sha": "525e2518e3a94cae9bbdf41b68e1a7f10bd362e8",
   "git_remote": "git@github.com:ConnorStoneAstro/sbw-lightcone.git",
   "lc_version": "0.5.0",
   "hermeticity": {
@@ -23,8 +23,8 @@
     "landlock_abi": 4,
     "exec_allowlist_version": 1
   },
-  "started_at": "2026-12-01T16:20:11.056+00:00",
-  "finished_at": "2026-12-01T16:20:33.239+00:00",
+  "started_at": "2026-12-01T16:45:02.697+00:00",
+  "finished_at": "2026-12-01T16:45:16.458+00:00",
   "uv_version": "0.13.5",
   "image": null
 }
