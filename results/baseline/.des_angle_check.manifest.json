@@ -5,13 +5,13 @@
   "recipe": "bash -c 'T=$TMPDIR; [ -n \"$T\" ] || T=/tmp; python src/des_angle_check.py --objects data/des_dr2_candidates.parquet --n 40 --cache-dir \"$T/des_cutouts\" --output results/baseline/des_angle_check.pdf'",
   "definition_version": "sha256:97730443cbb26fb485a21e0719c4de80fff2def350254db92ee4911bf6ae04ce",
   "env_version": "sha256:46f8eaca660cd29fa092a65ea2e5d50b6fa392f4bc7207c967bb4a3d0b5cfd7b",
-  "data_version": "sha256:79081a1f03185385b585f16e5a732899b08198bd3505e1cfe93cf9d964401ac7",
+  "data_version": "sha256:421ebbe4fb7bb4a1b0bd37b266b88aae5be450c1d9d333ecdf9080e194dde83f",
   "decisions": {},
   "input_versions": {
     "des_dr2_objects": "sha256:23b6790abdc711b4a48c134990fc92b9ef8074e00e681c269012ce6d82144a75",
-    "paper_style_script": "sha256:0d0cbac07dabe57ffc66e37df411b26e050ccb9e208fe58a167eb46d09cbfcdf"
+    "paper_style_script": "sha256:2e0ad96a13e51553ffea8de772dc798aed09a6daaa5a53faecdc104ee132be01"
   },
-  "git_sha": "4db4871e969916190696b886e6ec987ac5ea8582",
+  "git_sha": "f0ee67423a8779d77d78c15fe60aaaa9d43c00f9",
   "git_remote": "git@github.com:ConnorStoneAstro/sbw-lightcone.git",
   "lc_version": "0.5.0",
   "hermeticity": {
@@ -21,8 +21,8 @@
     "landlock_abi": 4,
     "exec_allowlist_version": 1
   },
-  "started_at": "2026-12-01T16:17:30.933+00:00",
-  "finished_at": "2026-12-01T16:19:33.167+00:00",
+  "started_at": "2026-12-01T16:46:18.146+00:00",
+  "finished_at": "2026-12-01T16:49:45.916+00:00",
   "uv_version": "0.13.5",
   "image": null
 }
