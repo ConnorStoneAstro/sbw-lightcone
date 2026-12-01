@@ -5,15 +5,15 @@
   "recipe": "python src/dp02_fig.py recovery_vs --x ddlr --associations results/baseline/dp02_associations.parquet --p-threshold p005 --output results/baseline/dp02_recovery_vs_ddlr.pdf",
   "definition_version": "sha256:a368c5af86cdd8f3e10300c63d30c48dc50fcb838feb8be137943a41387ffdbc",
   "env_version": "sha256:46f8eaca660cd29fa092a65ea2e5d50b6fa392f4bc7207c967bb4a3d0b5cfd7b",
-  "data_version": "sha256:f4e578699bfaa58eb204314b62eee49f473bd13b58a5d6eb6578c2f374571af1",
+  "data_version": "sha256:a3fba167ae15a6771b518a60fb128b37950b0a8f475d59226041c9bdf52064d7",
   "decisions": {
     "p_true_threshold": "p005"
   },
   "input_versions": {
     "dp02_associations": "sha256:664c8ab4e380b5644c0ec53f0fb7bad0c11b9770b954f44f2f3b7f65d36ad027",
-    "paper_style_script": "sha256:0d0cbac07dabe57ffc66e37df411b26e050ccb9e208fe58a167eb46d09cbfcdf"
+    "paper_style_script": "sha256:2e0ad96a13e51553ffea8de772dc798aed09a6daaa5a53faecdc104ee132be01"
   },
-  "git_sha": "75178f11fbfbba8973631b01cff09d41259c2ac2",
+  "git_sha": "a0e9ecff993e60c1fd8a763efd8c8ee028cfdcd4",
   "git_remote": "/global/cfs/cdirs/m1727/cstone/host_association/paper.git",
   "lc_version": "0.5.0",
   "hermeticity": {
@@ -23,8 +23,8 @@
     "landlock_abi": null,
     "exec_allowlist_version": null
   },
-  "started_at": "2026-12-01T16:32:14.560+00:00",
-  "finished_at": "2026-12-01T16:32:42.660+00:00",
+  "started_at": "2026-12-01T17:11:22.975+00:00",
+  "finished_at": "2026-12-01T17:11:46.636+00:00",
   "uv_version": "0.13.5",
   "image": null
 }

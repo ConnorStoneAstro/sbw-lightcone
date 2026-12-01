@@ -5,7 +5,7 @@
   "recipe": "python src/dp02_sweep.py band --tier ou24 --sample results/baseline/ou24_sample.parquet --candidates results/baseline/ou24_candidates.parquet --profile exponential --search-radius r30 --dlr-max d4 --dlr-radius moments --extendedness ext05 --candidate-quality none --hostless-cut flb01 --p-threshold p005 --output results/baseline/ou24_calibration_by_band.pdf",
   "definition_version": "sha256:92009d15f9b386ce3c0c65a2e7d21e80f647cd3bcbab1a7a743f7221f166f036",
   "env_version": "sha256:46f8eaca660cd29fa092a65ea2e5d50b6fa392f4bc7207c967bb4a3d0b5cfd7b",
-  "data_version": "sha256:5c9de78ece6a4408e1a5b5d934f1f28501dac6460f16a629ddd3668e81e57e1a",
+  "data_version": "sha256:e4a97a2ed9042af92a35fb75793a919e4b5d467b9587ab28583e5d6c4f705f5a",
   "decisions": {
     "sbw_profile": "exponential",
     "search_radius": "r30",
@@ -19,9 +19,9 @@
   "input_versions": {
     "ou24_sample": "sha256:e40f0552d6965a6a040e50c90522659f3dfe8a90b386591970606276c17b3ffd",
     "ou24_candidates": "sha256:b1e4a4704fa9bed1acafe0f9b1fc8370160dd7884af1005b5c01f67dabfb0425",
-    "paper_style_script": "sha256:0d0cbac07dabe57ffc66e37df411b26e050ccb9e208fe58a167eb46d09cbfcdf"
+    "paper_style_script": "sha256:2e0ad96a13e51553ffea8de772dc798aed09a6daaa5a53faecdc104ee132be01"
   },
-  "git_sha": "75178f11fbfbba8973631b01cff09d41259c2ac2",
+  "git_sha": "a0e9ecff993e60c1fd8a763efd8c8ee028cfdcd4",
   "git_remote": "/global/cfs/cdirs/m1727/cstone/host_association/paper.git",
   "lc_version": "0.5.0",
   "hermeticity": {
@@ -31,8 +31,8 @@
     "landlock_abi": null,
     "exec_allowlist_version": null
   },
-  "started_at": "2026-12-01T16:28:42.548+00:00",
-  "finished_at": "2026-12-01T16:32:13.819+00:00",
+  "started_at": "2026-12-01T17:07:50.644+00:00",
+  "finished_at": "2026-12-01T17:11:22.471+00:00",
   "uv_version": "0.13.5",
   "image": null
 }

@@ -5,14 +5,14 @@
   "recipe": "python src/dp02_miss.py figure --legend outside --accounting results/baseline/dp02_miss_accounting.json --output results/baseline/dp02_miss_accounting_fig.pdf",
   "definition_version": "sha256:510f245e73a45a72c46df1290861fd592605f54d19f891cf6d7b6fc0468e0701",
   "env_version": "sha256:46f8eaca660cd29fa092a65ea2e5d50b6fa392f4bc7207c967bb4a3d0b5cfd7b",
-  "data_version": "sha256:469a7bd8dab3ad91d416a62b97e2c2e608bffa977f763582298cfe0d231f2f51",
+  "data_version": "sha256:12b10e55be5c886e8c5187d81b6b78684c59c4906a60c47438ab7c659dcbed92",
   "decisions": {},
   "input_versions": {
     "dp02_miss_accounting": "sha256:1a7c7fbcad88a0ced548cb82148a35843c4f5ba5cf3a5c2fc11e32a69553d2d4",
     "dp02_miss_script": "sha256:617a4d8024d9224a1355ce9caf460c562dbd414c4e291ebc6f73d23cf015a33a",
-    "paper_style_script": "sha256:0d0cbac07dabe57ffc66e37df411b26e050ccb9e208fe58a167eb46d09cbfcdf"
+    "paper_style_script": "sha256:2e0ad96a13e51553ffea8de772dc798aed09a6daaa5a53faecdc104ee132be01"
   },
-  "git_sha": "75178f11fbfbba8973631b01cff09d41259c2ac2",
+  "git_sha": "a0e9ecff993e60c1fd8a763efd8c8ee028cfdcd4",
   "git_remote": "/global/cfs/cdirs/m1727/cstone/host_association/paper.git",
   "lc_version": "0.5.0",
   "hermeticity": {
@@ -22,8 +22,8 @@
     "landlock_abi": null,
     "exec_allowlist_version": null
   },
-  "started_at": "2026-12-01T16:23:20.914+00:00",
-  "finished_at": "2026-12-01T16:23:48.375+00:00",
+  "started_at": "2026-12-01T17:02:18.587+00:00",
+  "finished_at": "2026-12-01T17:02:39.211+00:00",
   "uv_version": "0.13.5",
   "image": null
 }
