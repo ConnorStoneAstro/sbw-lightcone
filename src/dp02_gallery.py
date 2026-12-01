@@ -440,12 +440,17 @@ def _title(case) -> str:
     if not (isinstance(label, str) and label.strip()):
         return str(case["case_id"])
     parts = [p.strip() for p in label.split("|")][2:]
-    parts = [p for p in parts if p and p != str(case.get("image_survey", ""))]
-    text = ", ".join(parts)
+    parts = [q.strip() for p in parts if p and p != str(case.get("image_survey", "")) for q in p.split(",")]
+    lines, n = [[]], 0
+    for part in parts:   # wrap between statistics, never inside one (measured before the symbols are substituted)
+        if lines[-1] and n + len(part) > 40:
+            lines.append([]); n = 0
+        lines[-1].append(part); n += len(part) + 2
+    text = "\n".join(", ".join(line) for line in lines)
     for old, new in (("flb", "$f_{\\mathrm{lb}}$"), ("d_DLR", "$d_{\\mathrm{DLR}}$"), ("P(SBW)", "$P_{\\mathrm{SBW}}$"),
                      ("P(most prob.)", "$P_{\\mathrm{SBW}}$"), (" nan", " none"), ("P(", "$P$(")):
         text = text.replace(old, new)
-    return textwrap.fill(text, 44)
+    return text
 
 
 def render(cases: pd.DataFrame, images: dict, errors: dict, args):
