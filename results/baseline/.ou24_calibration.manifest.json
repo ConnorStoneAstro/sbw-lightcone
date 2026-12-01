@@ -5,15 +5,15 @@
   "recipe": "python src/dp02_fig.py calibration --tier ou24 --associations results/baseline/ou24_associations.parquet --hostless-cut flb01 --output results/baseline/ou24_calibration.pdf",
   "definition_version": "sha256:bd6c3f4045bc09c9c60f61ddb9bcc6771eb3f22f6aa14596823ff469fc3d0d52",
   "env_version": "sha256:46f8eaca660cd29fa092a65ea2e5d50b6fa392f4bc7207c967bb4a3d0b5cfd7b",
-  "data_version": "sha256:7b0635b8d8628149a4aa73cffa286bcd36d839eec19795bbbbe8f638fb8b821d",
+  "data_version": "sha256:b43c0f2bf64e4b5a523136fdc4fd1904787f860ea1635011bf28ba9e83d608c6",
   "decisions": {
     "sbw_hostless_cut": "flb01"
   },
   "input_versions": {
     "ou24_associations": "sha256:03fa07a731c527f594fa5fe1e126cec30719acfe39ac32b13cbcea535467a565",
-    "paper_style_script": "sha256:0d0cbac07dabe57ffc66e37df411b26e050ccb9e208fe58a167eb46d09cbfcdf"
+    "paper_style_script": "sha256:2e0ad96a13e51553ffea8de772dc798aed09a6daaa5a53faecdc104ee132be01"
   },
-  "git_sha": "75178f11fbfbba8973631b01cff09d41259c2ac2",
+  "git_sha": "a0e9ecff993e60c1fd8a763efd8c8ee028cfdcd4",
   "git_remote": "/global/cfs/cdirs/m1727/cstone/host_association/paper.git",
   "lc_version": "0.5.0",
   "hermeticity": {
@@ -23,8 +23,8 @@
     "landlock_abi": null,
     "exec_allowlist_version": null
   },
-  "started_at": "2026-12-01T16:23:20.815+00:00",
-  "finished_at": "2026-12-01T16:23:48.856+00:00",
+  "started_at": "2026-12-01T17:02:18.404+00:00",
+  "finished_at": "2026-12-01T17:02:39.869+00:00",
   "uv_version": "0.13.5",
   "image": null
 }
