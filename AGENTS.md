@@ -987,3 +987,25 @@ Scoping was done on 2026-10-26 with Connor Stone. State of play:
   at once: remake12 lost 51 panels that way. The Rubin galleries now run at
   `--workers 2 --min-interval 2`, and they must be materialized one target
   per `lc materialize` call, never together.
+- **Figure style (1 Dec 2026).** `src/paper_style.py` holds the style of
+  every figure: figures are authored at print size (`FULL` = 6.9 in text
+  width, `COL` = 3.35 in column) with 8 pt STIX text, constrained layout,
+  and `S.save(fig, out)` in place of `tight_layout` + `savefig`; count
+  matrices go through `S.matrix`. Figure text uses the paper's words
+  (usable-host subset, credible set, hostless, DC2, OpenUniverse2024) and
+  the symbols `S.PSBW`, `S.DDLR`, `S.FLB`; no figure carries the run
+  configuration, which is in its manifest and caption. The module is a
+  declared input (`paper_style_script`) of every figure output. The other
+  plotting scripts are mostly not declared inputs, so after editing one
+  bump `STYLE_VERSION` in `paper_style.py` to remake the figures. The DES
+  wrapper still rewrites "true host" to "published host" at save time
+  (`WORDS` in `src/des_run.py`), so keep those words in the shared labels.
+  The galleries are drawn at 9.6 in and printed at the text width; their
+  panel titles are the statistics of the case label (`_title` in
+  `src/dp02_gallery.py`). `src/des_gallery.py` is a declared input of the
+  DES gallery (`des_gallery_script`). `des_hostless_indicator` cannot be
+  remade on the laptop (it pulls the DP0.2 chain through
+  `dp02_hostless_metrics`) and DES inputs are not at NERSC, so it is left
+  stale with the old styling; it is not a paper figure.
+  The bibliography of the draft is exported from SciX with the API key in
+  `~/.ads/dev_key` (search by DOI, export BibTeX, re-key).
