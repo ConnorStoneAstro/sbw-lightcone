@@ -82,6 +82,7 @@ def main(argv=None):
     sia, session = pyvo.dal.SIAService(SIA), requests.Session()
     limiter, cache = G.RateLimiter(args.min_interval), Path(args.cache_dir)
     images, errors = {}, {}
+    SRC = G.SOURCES["rubin"][0]   # des_gallery passes no --imaging, so render() draws the default source
 
     def job(case):
         return G.read_image(fetch(float(case.sn_ra), float(case.sn_dec), args.band, args.size, sia, session, cache, limiter))
@@ -89,10 +90,10 @@ def main(argv=None):
         futs = {c.case_id: pool.submit(job, c) for c in cases.itertuples()}
         for k, f in futs.items():
             try:
-                images[k] = f.result()
+                images[(k, SRC)] = f.result()   # render() looks cutouts up by (case, imaging source)
             except Exception as e:  # noqa: BLE001 - one bad case must not kill the gallery
-                errors[k] = f"{type(e).__name__}: {e}"
-                print(f"{k}: {errors[k]}", file=sys.stderr)
+                errors[(k, SRC)] = f"{type(e).__name__}: {e}"
+                print(f"{k}: {errors[(k, SRC)]}", file=sys.stderr)
     print(f"{len(images)}/{len(cases)} cutouts", file=sys.stderr)
     G.render(cases, images, errors, args)
 

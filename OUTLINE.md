@@ -490,7 +490,6 @@ rewrites it (between the markers) after every materialization.
   framing.
 - `ext_none` holds no DES or DP2 tier, so its `summary_table` and
   `hostless_roc_tiers` are left unmade on purpose.
-- The `ou24_dp02_comparison` suptitle overlaps the panel titles
-  (cosmetic).
-- The paper-figure styling (fonts, sizes, colours) is the diagnostic
-  styling; a final pass once the text exists.
+- Figure styling: done 1 Dec 2026 for every figure (print-size, serif
+  fonts, the paper's vocabulary, no configuration titles; `src/paper_style.py`).
+  Colours are unchanged from the diagnostic figures.

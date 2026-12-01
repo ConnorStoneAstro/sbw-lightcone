@@ -74,6 +74,13 @@ inputs:
       The shared figure style (print-size figures, fonts, the paper's vocabulary and symbols), declared as an
       input of every figure so a styling change remakes them; its STYLE_VERSION is bumped when a plotting
       script that is not itself a declared input changes (1 Dec 2026).
+  - id: des_gallery_script
+    type: data
+    source: src/des_gallery.py
+    description: >-
+      The DES cutout driver, declared as an input of des_disagreement_gallery so a fix to it remakes the
+      gallery (1 Dec 2026: its cutouts were stored under a key render() no longer used, so every panel was
+      drawn as a failed cutout).
   - id: des_run_script
     type: data
     source: src/des_run.py
@@ -1250,7 +1257,7 @@ outputs:
       des_disagreement_cases, one page per class, with the SBW most probable host and its half-light ellipse
       (solid), the DLR host and its DLR ellipse (dashed), both at 4 x their axes, the published DES-SN host
       position (black diamond), and the other members of SBW's credible set (every candidate with P_SBW >= p_true_threshold other than the most probable one, which keeps its solid marker) drawn in the SBW style with transparency, each with its P; src/des_gallery.py, throttled, cached under $TMPDIR.
-    inputs: [des_disagreement_cases, dp02_gallery_script, paper_style_script]
+    inputs: [des_disagreement_cases, dp02_gallery_script, paper_style_script, des_gallery_script]
     decisions: [band]
     recipe:
       command: bash -c 'T=$TMPDIR; [ -n "$T" ] || T=/tmp; python src/des_gallery.py {inputs.des_disagreement_cases} --ellipse-scale 4 --output {output} --band {decisions.band} --size 30 --ncol 4 --per-page 12 --cache-dir "$T/des_cutouts"'

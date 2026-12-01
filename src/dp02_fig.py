@@ -547,10 +547,11 @@ def credible_set(df, out):
     r, topk = credible_sets(df)
     kn = knee(r)
     ylo = min(0.8, np.floor(min(r.coverage.min(), min(k["coverage"] for k in topk)) * 20) / 20)
+    ylo_a = min(ylo, np.floor((r.coverage_sample.min() - 0.1) * 20) / 20)   # room for the legend under the dashed curve
     fig, (aa, ab) = plt.subplots(1, 2, figsize=(S.FULL, 2.6))
     aa.plot(r.t, r.coverage, color=COLORS["sbw"], label="coverage, usable-host subset")
     aa.plot(r.t, r.coverage_sample, color=COLORS["sbw"], ls="--", lw=0.9, label="coverage, whole sample")
-    aa.set_xscale("log"); aa.set_ylim(ylo, 1.002)
+    aa.set_xscale("log"); aa.set_ylim(ylo_a, 1.002)
     aa.set_xlabel(f"threshold $t$ on {S.PSBW}"); aa.set_ylabel("fraction with the true host in the set")
     at = aa.twinx()
     at.plot(r.t, r.mean_size, color=COLORS["agree"], ls=":", label="mean set size (right axis)")

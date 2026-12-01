@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import matplotlib.pyplot as plt
 
-STYLE_VERSION = 1   # bump to remake every figure after a change in a plotting script that is not a declared input
+STYLE_VERSION = 2   # bump to remake every figure after a change in a plotting script that is not a declared input
 
 FULL = 6.9    # inches, \textwidth of the draft
 COL = 3.35    # inches, \columnwidth
