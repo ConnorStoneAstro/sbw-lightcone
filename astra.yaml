@@ -67,6 +67,13 @@ inputs:
     description: >-
       The script that draws Fig 9, declared as an input of dp2_cross_method_matrix
       so a layout edit remakes it (4 Nov 2026).
+  - id: paper_style_script
+    type: data
+    source: src/paper_style.py
+    description: >-
+      The shared figure style (print-size figures, fonts, the paper's vocabulary and symbols), declared as an
+      input of every figure so a styling change remakes them; its STYLE_VERSION is bumped when a plotting
+      script that is not itself a declared input changes (1 Dec 2026).
   - id: des_run_script
     type: data
     source: src/des_run.py
@@ -422,7 +429,7 @@ outputs:
       left out because SBW's probabilities are not used there (30 Oct 2026;
       before, the curve was on the most probable host only).
       The hosted condition is rung 4 of the sample ladder.
-    inputs: [dp02_associations]
+    inputs: [dp02_associations, paper_style_script]
     decisions: [sbw_hostless_cut]
     recipe:
       command: python src/dp02_fig.py calibration --associations {inputs.dp02_associations} --hostless-cut {decisions.sbw_hostless_cut} --output {output}
@@ -430,7 +437,7 @@ outputs:
     type: figure
     format: pdf
     description: The candidate-level reliability curve (as dp02_calibration) recomputed in each of u g r i z y with the headline profile, one panel per band, independent of the band decision. Rung 4 of the sample ladder (true host usable by both methods; N in the title).
-    inputs: [dp02_sample, dp02_candidates]
+    inputs: [dp02_sample, dp02_candidates, paper_style_script]
     decisions: [sbw_profile, search_radius, dlr_max, dlr_radius, extendedness_cut, candidate_quality, sbw_hostless_cut, p_true_threshold]
     recipe:
       command: python src/dp02_sweep.py band --sample {inputs.dp02_sample} --candidates {inputs.dp02_candidates} --profile {decisions.sbw_profile} --search-radius {decisions.search_radius} --dlr-max {decisions.dlr_max} --dlr-radius {decisions.dlr_radius} --extendedness {decisions.extendedness_cut} --candidate-quality {decisions.candidate_quality} --hostless-cut {decisions.sbw_hostless_cut} --p-threshold {decisions.p_true_threshold} --output {output}
@@ -439,7 +446,7 @@ outputs:
     type: figure
     format: pdf
     description: The candidate-level reliability curve (as dp02_calibration) recomputed for each analytic SBW form (exponential n = 1, de Vaucouleurs n = 4, moment Gaussian) in the headline band, independent of the sbw_profile decision. Rung 4 of the sample ladder (true host usable by both methods; N in the title).
-    inputs: [dp02_sample, dp02_candidates]
+    inputs: [dp02_sample, dp02_candidates, paper_style_script]
     decisions: [band, search_radius, dlr_max, dlr_radius, extendedness_cut, candidate_quality, sbw_hostless_cut, p_true_threshold]
     recipe:
       command: python src/dp02_sweep.py profile --sample {inputs.dp02_sample} --candidates {inputs.dp02_candidates} --band {decisions.band} --search-radius {decisions.search_radius} --dlr-max {decisions.dlr_max} --dlr-radius {decisions.dlr_radius} --extendedness {decisions.extendedness_cut} --candidate-quality {decisions.candidate_quality} --hostless-cut {decisions.sbw_hostless_cut} --p-threshold {decisions.p_true_threshold} --output {output}
@@ -460,7 +467,7 @@ outputs:
       under each panel the real recovery with the cuts and the random
       fraction correctly rejected.
       The real-SN panel is rung 4 of the sample ladder; its title gives N against the sample.
-    inputs: [dp02_associations, dp02_random_associations, dp02_lib_script]
+    inputs: [dp02_associations, dp02_random_associations, dp02_lib_script, paper_style_script]
     decisions: [sbw_hostless_cut, p_true_threshold]
     recipe:
       command: python src/dp02_fig.py agreement_matrix --survivors-only --associations {inputs.dp02_associations} --random {inputs.dp02_random_associations} --hostless-cut {decisions.sbw_hostless_cut} --p-threshold {decisions.p_true_threshold} --output {output}
@@ -468,7 +475,7 @@ outputs:
     type: figure
     format: pdf
     description: Fraction of SNe whose DLR host is in SBW's credible set (P_SBW(DLR host) >= p_true_threshold), with mean P_SBW(true host) and DLR recovery, as a function of the true host's d_DLR and of the DLR host's d_DLR. Rung 4 of the sample ladder (true host usable by both methods; N in the title).
-    inputs: [dp02_associations]
+    inputs: [dp02_associations, paper_style_script]
     decisions: [p_true_threshold]
     recipe:
       command: python src/dp02_fig.py agreement_vs_ddlr --associations {inputs.dp02_associations} --p-threshold {decisions.p_true_threshold} --output {output}
@@ -476,7 +483,7 @@ outputs:
     type: figure
     format: pdf
     description: Mean P_SBW(true host) (with the fraction P_SBW(true) >= p_true_threshold dashed), DLR recovery and SBW-DLR agreement (the DLR host in SBW's credible set) as a function of the true host's d_DLR. Rung 4 of the sample ladder (true host usable by both methods; N in the title).
-    inputs: [dp02_associations]
+    inputs: [dp02_associations, paper_style_script]
     decisions: [p_true_threshold]
     recipe:
       command: python src/dp02_fig.py recovery_vs --x ddlr --associations {inputs.dp02_associations} --p-threshold {decisions.p_true_threshold} --output {output}
@@ -484,7 +491,7 @@ outputs:
     type: figure
     format: pdf
     description: Mean P_SBW(true host), SBW (P_SBW(true) >= p_true_threshold) and DLR recovery versus transient-host angular separation. Rung 4 of the sample ladder (true host usable by both methods; N in the title).
-    inputs: [dp02_associations]
+    inputs: [dp02_associations, paper_style_script]
     decisions: [p_true_threshold]
     recipe:
       command: python src/dp02_fig.py recovery_vs --x separation --associations {inputs.dp02_associations} --p-threshold {decisions.p_true_threshold} --output {output}
@@ -492,7 +499,7 @@ outputs:
     type: figure
     format: pdf
     description: Mean P_SBW(true host), SBW (P_SBW(true) >= p_true_threshold) and DLR recovery versus true-host r magnitude (faint-host regime). Rung 4 of the sample ladder (true host usable by both methods; N in the title).
-    inputs: [dp02_associations]
+    inputs: [dp02_associations, paper_style_script]
     decisions: [p_true_threshold]
     recipe:
       command: python src/dp02_fig.py recovery_vs --x host_mag --associations {inputs.dp02_associations} --p-threshold {decisions.p_true_threshold} --output {output}
@@ -500,7 +507,7 @@ outputs:
     type: figure
     format: pdf
     description: Mean P_SBW(true host), SBW (P_SBW(true) >= p_true_threshold) and DLR recovery versus SN redshift (hosts shrink and fade with z). Rung 4 of the sample ladder (true host usable by both methods; N in the title).
-    inputs: [dp02_associations]
+    inputs: [dp02_associations, paper_style_script]
     decisions: [p_true_threshold]
     recipe:
       command: python src/dp02_fig.py recovery_vs --x redshift --associations {inputs.dp02_associations} --p-threshold {decisions.p_true_threshold} --output {output}
@@ -508,7 +515,7 @@ outputs:
     type: figure
     format: pdf
     description: Distribution of the p_sbw assigned to the true host (log scale), split at p_true_threshold (in the credible set / excluded); shows how confident the failures are. Rung 4 of the sample ladder (true host usable by both methods; N in the title).
-    inputs: [dp02_associations]
+    inputs: [dp02_associations, paper_style_script]
     decisions: [p_true_threshold]
     recipe:
       command: python src/dp02_fig.py p_true_host --associations {inputs.dp02_associations} --p-threshold {decisions.p_true_threshold} --output {output}
@@ -516,7 +523,7 @@ outputs:
     type: figure
     format: pdf
     description: Mean P_SBW(true host), SBW (P_SBW(true) >= p_true_threshold) and DLR recovery and SBW-DLR agreement (the DLR host in SBW's credible set) per band (u g r i z y), and how often the SBW most probable host changes between bands (a stability diagnostic of the top candidate, not a success measure). Rung 4 of the sample ladder (true host usable by both methods; N in the title).
-    inputs: [dp02_sample, dp02_candidates]
+    inputs: [dp02_sample, dp02_candidates, paper_style_script]
     decisions: [sbw_profile, search_radius, dlr_max, dlr_radius, extendedness_cut, candidate_quality, p_true_threshold]
     recipe:
       command: python src/dp02_sweep.py band_dependence --sample {inputs.dp02_sample} --candidates {inputs.dp02_candidates} --profile {decisions.sbw_profile} --search-radius {decisions.search_radius} --dlr-max {decisions.dlr_max} --dlr-radius {decisions.dlr_radius} --extendedness {decisions.extendedness_cut} --candidate-quality {decisions.candidate_quality} --p-threshold {decisions.p_true_threshold} --output {output}
@@ -583,7 +590,7 @@ outputs:
       Youden's J = real kept + random rejected - 1 versus the threshold, with
       its maximum.
       Real SNe on rung 4 of the sample ladder (an SN whose true host is absent or cut has no host to keep).
-    inputs: [dp02_associations, dp02_random_associations]
+    inputs: [dp02_associations, dp02_random_associations, paper_style_script]
     decisions: [sbw_hostless_cut, dlr_max, p_true_threshold]
     recipe:
       command: python src/dp02_fig.py hostless_indicator --tier dp02 --dp02-hostless-metrics own --associations {inputs.dp02_associations} --random {inputs.dp02_random_associations} --hostless-cut {decisions.sbw_hostless_cut} --dlr-max {decisions.dlr_max} --p-threshold {decisions.p_true_threshold} --output {output}
@@ -632,7 +639,7 @@ outputs:
       disk-dominated hosts, with the offset distributions of both classes. The
       both-wrong upturn sets N of the physical sample cut.
       Rung 4 of the sample ladder (true host usable by both methods; N in the title).
-    inputs: [dp02_associations, dp02_host_truth_shapes]
+    inputs: [dp02_associations, dp02_host_truth_shapes, paper_style_script]
     decisions: [sbw_hostless_cut, p_true_threshold]
     recipe:
       command: python src/dp02_offsets.py --associations {inputs.dp02_associations} --shapes {inputs.dp02_host_truth_shapes} --hostless-cut {decisions.sbw_hostless_cut} --p-threshold {decisions.p_true_threshold} --output {output}
@@ -687,7 +694,7 @@ outputs:
       cutout prototype's gallery.py, with the SBW marker relabelled "SBW most
       probable") over the RSP cutout service, from a NERSC compute node with
       the rsp_token on NERSC.
-    inputs: [dp02_disagreement_cases, rsp_token, dp02_gallery_script]
+    inputs: [dp02_disagreement_cases, rsp_token, dp02_gallery_script, paper_style_script]
     decisions: [band]
     recipe:
       command: bash -c 'T=$TMPDIR; [ -n "$T" ] || T=/tmp; python src/dp02_gallery.py {inputs.dp02_disagreement_cases} --workers 2 --min-interval 2 --output {output} --band {decisions.band} --size 30 --ncol 4 --per-page 12 --token-file {inputs.rsp_token} --cache-dir "$T/dp02_cutouts"'
@@ -749,7 +756,7 @@ outputs:
       from the placement block of dp02_miss_accounting. The earlier panels
       (conditional loss per stage, candidate_quality sweep) are gone; the
       sequential cat1-cat4 accounting stays in the json.
-    inputs: [dp02_miss_accounting, dp02_miss_script]
+    inputs: [dp02_miss_accounting, dp02_miss_script, paper_style_script]
     decisions: []
     recipe:
       command: python src/dp02_miss.py figure --legend outside --accounting {inputs.dp02_miss_accounting} --output {output}
@@ -764,7 +771,7 @@ outputs:
       0.05 marked, the knee of coverage versus size, and the coverage of the
       top-k sets for k = 1, 2, 3.
       Coverage and set size on rung 4 of the sample ladder; the dashed curve is the whole sample (rung 2), where an absent or cut true host is never covered.
-    inputs: [dp02_associations]
+    inputs: [dp02_associations, paper_style_script]
     decisions: []
     recipe:
       command: python src/dp02_fig.py credible_set --tier dp02 --dp02-credible-metrics own --associations {inputs.dp02_associations} --output {output}
@@ -808,7 +815,7 @@ outputs:
       (moment and CModel) over cosmoDC2 half-light sizes, (d) the axis ratio
       of the stacked SN distribution about +PA versus the truth q, with q and
       q^0.4 drawn. Numbers in dp02_pa_mirror_metrics.
-    inputs: [dp02_sample, dp02_associations, dp02_candidates, dp02_host_truth_shapes, rsp_token]
+    inputs: [dp02_sample, dp02_associations, dp02_candidates, dp02_host_truth_shapes, rsp_token, paper_style_script]
     decisions: [band]
     recipe:
       command: bash -c 'T=$TMPDIR; [ -n "$T" ] || T=/tmp; python src/dp02_pa_mirror.py --sample {inputs.dp02_sample} --associations {inputs.dp02_associations} --candidates {inputs.dp02_candidates} --shapes {inputs.dp02_host_truth_shapes} --band {decisions.band} --token-file {inputs.rsp_token} --cache-dir "$T/dp02_cutouts" --radius-page --output {output}'
@@ -972,7 +979,7 @@ outputs:
       table already carries the sample's host_mag_r, so dp02_sample is not
       needed as a separate input.
       Recovery curves on rung 4 of the sample ladder, with the fraction of sample hosts that reach rung 4 per host-r bin as a grey line (the catalogue's selection function on each simulation).
-    inputs: [ou24_associations, dp02_associations]
+    inputs: [ou24_associations, dp02_associations, paper_style_script]
     decisions: []
     recipe:
       command: python src/ou24_host_mag.py dp02_comparison --associations {inputs.ou24_associations} --dp02-associations {inputs.dp02_associations} --output {output}
@@ -980,7 +987,7 @@ outputs:
     type: figure
     format: pdf
     description: As dp02_calibration for OU2024. Rung 4 of the sample ladder.
-    inputs: [ou24_associations]
+    inputs: [ou24_associations, paper_style_script]
     decisions: [sbw_hostless_cut]
     recipe:
       command: python src/dp02_fig.py calibration --tier ou24 --associations {inputs.ou24_associations} --hostless-cut {decisions.sbw_hostless_cut} --output {output}
@@ -988,25 +995,25 @@ outputs:
     type: figure
     format: pdf
     description: As dp02_calibration_by_band for OU2024. Rung 4 of the sample ladder (true host usable by both methods; N in the title).
-    inputs: [ou24_sample, ou24_candidates]
+    inputs: [ou24_sample, ou24_candidates, paper_style_script]
     decisions: [sbw_profile, search_radius, dlr_max, dlr_radius, extendedness_cut, candidate_quality, sbw_hostless_cut, p_true_threshold]
     recipe:
-      command: python src/dp02_sweep.py band --sample {inputs.ou24_sample} --candidates {inputs.ou24_candidates} --profile {decisions.sbw_profile} --search-radius {decisions.search_radius} --dlr-max {decisions.dlr_max} --dlr-radius {decisions.dlr_radius} --extendedness {decisions.extendedness_cut} --candidate-quality {decisions.candidate_quality} --hostless-cut {decisions.sbw_hostless_cut} --p-threshold {decisions.p_true_threshold} --output {output}
+      command: python src/dp02_sweep.py band --tier ou24 --sample {inputs.ou24_sample} --candidates {inputs.ou24_candidates} --profile {decisions.sbw_profile} --search-radius {decisions.search_radius} --dlr-max {decisions.dlr_max} --dlr-radius {decisions.dlr_radius} --extendedness {decisions.extendedness_cut} --candidate-quality {decisions.candidate_quality} --hostless-cut {decisions.sbw_hostless_cut} --p-threshold {decisions.p_true_threshold} --output {output}
       resources: {cpus: 16, memory: 40Gi}
   - id: ou24_calibration_by_profile
     type: figure
     format: pdf
     description: As dp02_calibration_by_profile for OU2024. Rung 4 of the sample ladder (true host usable by both methods; N in the title).
-    inputs: [ou24_sample, ou24_candidates]
+    inputs: [ou24_sample, ou24_candidates, paper_style_script]
     decisions: [band, search_radius, dlr_max, dlr_radius, extendedness_cut, candidate_quality, sbw_hostless_cut, p_true_threshold]
     recipe:
-      command: python src/dp02_sweep.py profile --sample {inputs.ou24_sample} --candidates {inputs.ou24_candidates} --band {decisions.band} --search-radius {decisions.search_radius} --dlr-max {decisions.dlr_max} --dlr-radius {decisions.dlr_radius} --extendedness {decisions.extendedness_cut} --candidate-quality {decisions.candidate_quality} --hostless-cut {decisions.sbw_hostless_cut} --p-threshold {decisions.p_true_threshold} --output {output}
+      command: python src/dp02_sweep.py profile --tier ou24 --sample {inputs.ou24_sample} --candidates {inputs.ou24_candidates} --band {decisions.band} --search-radius {decisions.search_radius} --dlr-max {decisions.dlr_max} --dlr-radius {decisions.dlr_radius} --extendedness {decisions.extendedness_cut} --candidate-quality {decisions.candidate_quality} --hostless-cut {decisions.sbw_hostless_cut} --p-threshold {decisions.p_true_threshold} --output {output}
       resources: {cpus: 16, memory: 40Gi}
   - id: ou24_agreement_matrix
     type: figure
     format: pdf
     description: As dp02_agreement_matrix for OU2024 (4x3 P_SBW(true)-band layout on real transients, 2x2 on random positions). The real-transient panel is rung 4 of the sample ladder.
-    inputs: [ou24_associations, ou24_random_associations, dp02_lib_script]
+    inputs: [ou24_associations, ou24_random_associations, dp02_lib_script, paper_style_script]
     decisions: [sbw_hostless_cut, p_true_threshold]
     recipe:
       command: python src/dp02_fig.py agreement_matrix --survivors-only --tier ou24 --associations {inputs.ou24_associations} --random {inputs.ou24_random_associations} --hostless-cut {decisions.sbw_hostless_cut} --p-threshold {decisions.p_true_threshold} --output {output}
@@ -1014,7 +1021,7 @@ outputs:
     type: figure
     format: pdf
     description: As dp02_agreement_vs_ddlr for OU2024. Rung 4 of the sample ladder (true host usable by both methods; N in the title).
-    inputs: [ou24_associations]
+    inputs: [ou24_associations, paper_style_script]
     decisions: [p_true_threshold]
     recipe:
       command: python src/dp02_fig.py agreement_vs_ddlr --tier ou24 --associations {inputs.ou24_associations} --p-threshold {decisions.p_true_threshold} --output {output}
@@ -1022,7 +1029,7 @@ outputs:
     type: figure
     format: pdf
     description: As dp02_recovery_vs_ddlr for OU2024. Rung 4 of the sample ladder (true host usable by both methods; N in the title).
-    inputs: [ou24_associations]
+    inputs: [ou24_associations, paper_style_script]
     decisions: [p_true_threshold]
     recipe:
       command: python src/dp02_fig.py recovery_vs --tier ou24 --x ddlr --associations {inputs.ou24_associations} --p-threshold {decisions.p_true_threshold} --output {output}
@@ -1030,7 +1037,7 @@ outputs:
     type: figure
     format: pdf
     description: As dp02_recovery_vs_separation for OU2024. Rung 4 of the sample ladder (true host usable by both methods; N in the title).
-    inputs: [ou24_associations]
+    inputs: [ou24_associations, paper_style_script]
     decisions: [p_true_threshold]
     recipe:
       command: python src/dp02_fig.py recovery_vs --tier ou24 --x separation --associations {inputs.ou24_associations} --p-threshold {decisions.p_true_threshold} --output {output}
@@ -1038,7 +1045,7 @@ outputs:
     type: figure
     format: pdf
     description: As dp02_recovery_vs_host_mag for OU2024 (skyCatalog host r). Rung 4 of the sample ladder (true host usable by both methods; N in the title).
-    inputs: [ou24_associations]
+    inputs: [ou24_associations, paper_style_script]
     decisions: [p_true_threshold]
     recipe:
       command: python src/dp02_fig.py recovery_vs --tier ou24 --x host_mag --associations {inputs.ou24_associations} --p-threshold {decisions.p_true_threshold} --output {output}
@@ -1046,7 +1053,7 @@ outputs:
     type: figure
     format: pdf
     description: As dp02_recovery_vs_redshift for OU2024, out to z = 3. Rung 4 of the sample ladder (true host usable by both methods; N in the title).
-    inputs: [ou24_associations]
+    inputs: [ou24_associations, paper_style_script]
     decisions: [p_true_threshold]
     recipe:
       command: python src/dp02_fig.py recovery_vs --tier ou24 --x redshift --associations {inputs.ou24_associations} --p-threshold {decisions.p_true_threshold} --output {output}
@@ -1054,7 +1061,7 @@ outputs:
     type: figure
     format: pdf
     description: As dp02_p_true_host for OU2024. Rung 4 of the sample ladder (true host usable by both methods; N in the title).
-    inputs: [ou24_associations]
+    inputs: [ou24_associations, paper_style_script]
     decisions: [p_true_threshold]
     recipe:
       command: python src/dp02_fig.py p_true_host --tier ou24 --associations {inputs.ou24_associations} --p-threshold {decisions.p_true_threshold} --output {output}
@@ -1062,10 +1069,10 @@ outputs:
     type: figure
     format: pdf
     description: As dp02_band_dependence for OU2024. Rung 4 of the sample ladder (true host usable by both methods; N in the title).
-    inputs: [ou24_sample, ou24_candidates]
+    inputs: [ou24_sample, ou24_candidates, paper_style_script]
     decisions: [sbw_profile, search_radius, dlr_max, dlr_radius, extendedness_cut, candidate_quality, p_true_threshold]
     recipe:
-      command: python src/dp02_sweep.py band_dependence --sample {inputs.ou24_sample} --candidates {inputs.ou24_candidates} --profile {decisions.sbw_profile} --search-radius {decisions.search_radius} --dlr-max {decisions.dlr_max} --dlr-radius {decisions.dlr_radius} --extendedness {decisions.extendedness_cut} --candidate-quality {decisions.candidate_quality} --p-threshold {decisions.p_true_threshold} --output {output}
+      command: python src/dp02_sweep.py band_dependence --tier ou24 --sample {inputs.ou24_sample} --candidates {inputs.ou24_candidates} --profile {decisions.sbw_profile} --search-radius {decisions.search_radius} --dlr-max {decisions.dlr_max} --dlr-radius {decisions.dlr_radius} --extendedness {decisions.extendedness_cut} --candidate-quality {decisions.candidate_quality} --p-threshold {decisions.p_true_threshold} --output {output}
       resources: {cpus: 16, memory: 40Gi}
   - id: ou24_profile_sweep
     type: table
@@ -1080,7 +1087,7 @@ outputs:
     type: figure
     format: pdf
     description: As dp02_hostless_indicator for OU2024 (real transients against ou24_random_positions), with the frozen DP0.2 J optima marked on the ROC. Real transients on rung 4 of the sample ladder.
-    inputs: [ou24_associations, ou24_random_associations, dp02_hostless_metrics]
+    inputs: [ou24_associations, ou24_random_associations, dp02_hostless_metrics, paper_style_script]
     decisions: [sbw_hostless_cut, dlr_max, p_true_threshold]
     recipe:
       command: python src/dp02_fig.py hostless_indicator --tier ou24 --dp02-hostless-metrics {inputs.dp02_hostless_metrics} --associations {inputs.ou24_associations} --random {inputs.ou24_random_associations} --hostless-cut {decisions.sbw_hostless_cut} --dlr-max {decisions.dlr_max} --p-threshold {decisions.p_true_threshold} --output {output}
@@ -1096,7 +1103,7 @@ outputs:
     type: figure
     format: pdf
     description: As dp02_credible_set for OU2024, on rung 4 of the sample ladder (dashed curve, the whole sample, rung 2).
-    inputs: [ou24_associations, dp02_credible_set_metrics]
+    inputs: [ou24_associations, dp02_credible_set_metrics, paper_style_script]
     decisions: []
     recipe:
       command: python src/dp02_fig.py credible_set --tier ou24 --dp02-credible-metrics {inputs.dp02_credible_set_metrics} --associations {inputs.ou24_associations} --output {output}
@@ -1128,7 +1135,7 @@ outputs:
     type: figure
     format: pdf
     description: As dp02_miss_accounting_fig for OU2024 (one panel, hosted / rejected placement), drawn from ou24_miss_accounting.
-    inputs: [ou24_miss_accounting, dp02_miss_script]
+    inputs: [ou24_miss_accounting, dp02_miss_script, paper_style_script]
     decisions: []
     recipe:
       command: python src/dp02_miss.py figure --legend outside --accounting {inputs.ou24_miss_accounting} --output {output}
@@ -1136,7 +1143,7 @@ outputs:
     type: figure
     format: pdf
     description: As dp02_offset_diagnostic for OU2024, with the offsets in skyCatalog bulge / disk / dominant-component half-light radii that ou24_sample carries (B/T_i from the component SEDs). Rung 4 of the sample ladder (true host usable by both methods; N in the title).
-    inputs: [ou24_associations]
+    inputs: [ou24_associations, paper_style_script]
     decisions: [sbw_hostless_cut, p_true_threshold]
     recipe:
       command: python src/dp02_offsets.py --tier ou24 --associations {inputs.ou24_associations} --hostless-cut {decisions.sbw_hostless_cut} --p-threshold {decisions.p_true_threshold} --output {output}
@@ -1151,7 +1158,7 @@ outputs:
       relative to the PSF-subtracted r-band moment axis phi of the matched
       object (psi - phi, psi + phi; the model-free test), beta against phi, and
       the alignment versus q.
-    inputs: [ou24_sn_table, ou24_truth_match]
+    inputs: [ou24_sn_table, ou24_truth_match, paper_style_script]
     decisions: []
     recipe:
       command: python src/ou24_pa_check.py figure --sn-table {inputs.ou24_sn_table} --match {inputs.ou24_truth_match} --output {output}
@@ -1231,7 +1238,7 @@ outputs:
     type: figure
     format: pdf
     description: dp02_agreement_vs_ddlr on DES against the published host - SBW-DLR agreement (the DLR host in SBW's credible set), mean P_SBW of the published host and DLR = published versus d_DLR of the published host and of the DLR host.
-    inputs: [des_associations]
+    inputs: [des_associations, paper_style_script]
     decisions: [p_true_threshold]
     recipe:
       command: python src/des_run.py fig agreement_vs_ddlr --tier des --associations {inputs.des_associations} --p-threshold {decisions.p_true_threshold} --output {output}
@@ -1243,7 +1250,7 @@ outputs:
       des_disagreement_cases, one page per class, with the SBW most probable host and its half-light ellipse
       (solid), the DLR host and its DLR ellipse (dashed), both at 4 x their axes, the published DES-SN host
       position (black diamond), and the other members of SBW's credible set (every candidate with P_SBW >= p_true_threshold other than the most probable one, which keeps its solid marker) drawn in the SBW style with transparency, each with its P; src/des_gallery.py, throttled, cached under $TMPDIR.
-    inputs: [des_disagreement_cases, dp02_gallery_script]
+    inputs: [des_disagreement_cases, dp02_gallery_script, paper_style_script]
     decisions: [band]
     recipe:
       command: bash -c 'T=$TMPDIR; [ -n "$T" ] || T=/tmp; python src/des_gallery.py {inputs.des_disagreement_cases} --ellipse-scale 4 --output {output} --band {decisions.band} --size 30 --ncol 4 --per-page 12 --cache-dir "$T/des_cutouts"'
@@ -1290,7 +1297,7 @@ outputs:
     type: figure
     format: pdf
     description: As dp02_calibration against the published DES-SN host (candidate-level reliability on SNe SBW keeps as hosted whose published host is a surviving DR2 candidate; 1:1 if SBW were calibrated against the DES-SN DLR reference).
-    inputs: [des_associations]
+    inputs: [des_associations, paper_style_script]
     decisions: [sbw_hostless_cut]
     recipe:
       command: python src/des_run.py fig calibration --tier des --associations {inputs.des_associations} --hostless-cut {decisions.sbw_hostless_cut} --output {output}
@@ -1303,7 +1310,7 @@ outputs:
       the random-position 2x2 (SBW and DLR hostless or not). Drawn on rung 4 (published host usable) like
       the simulation matrices; until 30 Nov 2026 the recipe lacked --survivors-only and the panel showed
       all 1,623 SNe under a rung-4 title.
-    inputs: [des_associations, des_random_associations, dp02_lib_script, des_run_script]
+    inputs: [des_associations, des_random_associations, dp02_lib_script, des_run_script, paper_style_script]
     decisions: [sbw_hostless_cut, p_true_threshold]
     recipe:
       command: python src/des_run.py fig agreement_matrix --survivors-only --tier des --associations {inputs.des_associations} --random {inputs.des_random_associations} --hostless-cut {decisions.sbw_hostless_cut} --p-threshold {decisions.p_true_threshold} --output {output}
@@ -1315,7 +1322,7 @@ outputs:
       random positions; rejected fractions and Youden J versus the flb_best and d_DLR_min thresholds; the ROC
       with the operating points and the frozen DP0.2 optima flb 0.0215, d_DLR 2.7). Every DES SN has a
       published host, so "real kept" is close to a true-positive rate here.
-    inputs: [des_associations, des_random_associations, dp02_hostless_metrics]
+    inputs: [des_associations, des_random_associations, dp02_hostless_metrics, paper_style_script]
     decisions: [sbw_hostless_cut, dlr_max, p_true_threshold]
     recipe:
       command: python src/des_run.py fig hostless_indicator --tier des --dp02-hostless-metrics {inputs.dp02_hostless_metrics} --associations {inputs.des_associations} --random {inputs.des_random_associations} --hostless-cut {decisions.sbw_hostless_cut} --dlr-max {decisions.dlr_max} --p-threshold {decisions.p_true_threshold} --output {output}
@@ -1331,7 +1338,7 @@ outputs:
     type: figure
     format: pdf
     description: dp2_band_consistency on DES from des_association_sweep (griz) - host changes versus the headline band per light model and for DLR, SBW-DLR categories per band, hostless fractions, and SBW host agreement between the light models.
-    inputs: [des_associations, des_association_sweep]
+    inputs: [des_associations, des_association_sweep, paper_style_script]
     decisions: [sbw_hostless_cut, p_true_threshold]
     recipe:
       command: python src/des_run.py dp2fig band_consistency --associations {inputs.des_associations} --sweep {inputs.des_association_sweep} --hostless-cut {decisions.sbw_hostless_cut} --p-threshold {decisions.p_true_threshold} --output {output}
@@ -1356,7 +1363,7 @@ outputs:
       large elongated galaxies from the cache: residuals of the image-moment position angle against
       +theta_j2000 and -theta_j2000 (<cos 2 delta>, median |delta|) and cutouts with both ellipses. src/des_lib.py
       takes theta_j2000 as East of North, phi = theta_j2000 + 90 from +x = West.
-    inputs: [des_dr2_objects]
+    inputs: [des_dr2_objects, paper_style_script]
     decisions: []
     recipe:
       command: bash -c 'T=$TMPDIR; [ -n "$T" ] || T=/tmp; python src/des_angle_check.py --objects {inputs.des_dr2_objects} --n 40 --cache-dir "$T/des_cutouts" --output {output}'
@@ -1478,7 +1485,7 @@ outputs:
       dlr_max operating points and the frozen DP0.2 J optima (flb_best
       0.0215, d_DLR 2.7) as open diamonds. "Real kept" is not a recovery
       here: some DP2 transients are truly hostless or have undetected hosts.
-    inputs: [dp2_associations, dp2_random_associations, dp02_hostless_metrics]
+    inputs: [dp2_associations, dp2_random_associations, dp02_hostless_metrics, paper_style_script]
     decisions: [sbw_hostless_cut, dlr_max]
     recipe:
       command: python src/dp02_fig.py hostless_indicator --tier dp2 --rung none --dp02-hostless-metrics {inputs.dp02_hostless_metrics} --associations {inputs.dp2_associations} --random {inputs.dp2_random_associations} --hostless-cut {decisions.sbw_hostless_cut} --dlr-max {decisions.dlr_max} --output {output}
@@ -1514,7 +1521,7 @@ outputs:
     type: figure
     format: pdf
     description: The DLR host in SBW's credible set (P_SBW(DLR host) >= p_true_threshold), mean P_SBW of the DLR host and the SBW hostless fraction versus d_DLR of the DLR host, versus its separation and versus flb_best, with counts.
-    inputs: [dp2_associations]
+    inputs: [dp2_associations, paper_style_script]
     decisions: [sbw_hostless_cut, p_true_threshold]
     recipe:
       command: python src/dp2_fig.py agreement_vs_ddlr --associations {inputs.dp2_associations} --hostless-cut {decisions.sbw_hostless_cut} --p-threshold {decisions.p_true_threshold} --output {output}
@@ -1528,7 +1535,7 @@ outputs:
       (c) SBW and DLR hostless fractions per band and light model; (d) SBW
       host agreement between the exponential fit, the free-n Sersic fit and
       the moment Gaussian per band.
-    inputs: [dp2_associations, dp2_association_sweep]
+    inputs: [dp2_associations, dp2_association_sweep, paper_style_script]
     decisions: [sbw_hostless_cut, p_true_threshold]
     recipe:
       command: python src/dp2_fig.py band_consistency --associations {inputs.dp2_associations} --sweep {inputs.dp2_association_sweep} --hostless-cut {decisions.sbw_hostless_cut} --p-threshold {decisions.p_true_threshold} --output {output}
@@ -1544,7 +1551,7 @@ outputs:
       a DLR host); (b) SBW x DLR hosted / hostless on every transient; (c)
       the same 2x2 on dp2_random_positions,
       where hostless is the correct answer.
-    inputs: [dp2_associations, dp2_random_associations, dp02_lib_script]
+    inputs: [dp2_associations, dp2_random_associations, dp02_lib_script, paper_style_script]
     decisions: [sbw_hostless_cut, p_true_threshold]
     recipe:
       command: python src/dp2_fig.py agreement_matrix --associations {inputs.dp2_associations} --random {inputs.dp2_random_associations} --hostless-cut {decisions.sbw_hostless_cut} --p-threshold {decisions.p_true_threshold} --output {output}
@@ -1560,7 +1567,7 @@ outputs:
       (read from dp02_credible_set_metrics). The numbers the text quotes
       (median P of the most probable host, fraction above 0.9) are in
       dp2_disagreement_rate.headline.
-    inputs: [dp2_associations, dp2_random_associations, dp02_associations, dp02_credible_set_metrics]
+    inputs: [dp2_associations, dp2_random_associations, dp02_associations, dp02_credible_set_metrics, paper_style_script]
     decisions: [sbw_hostless_cut]
     recipe:
       command: python src/dp2_fig.py p_top_host --associations {inputs.dp2_associations} --random {inputs.dp2_random_associations} --reference {inputs.dp02_associations} --dp02-credible-metrics {inputs.dp02_credible_set_metrics} --hostless-cut {decisions.sbw_hostless_cut} --output {output}
@@ -1599,7 +1606,7 @@ outputs:
       src/dp02_gallery.py --tier dp2 over ivoa.ObsCore (obs_collection
       LSST.DP2, lsst.deep_coadd) and the RSP cutout service, from a NERSC
       compute node with the rsp_token.
-    inputs: [dp2_disagreement_cases, rsp_token, dp02_gallery_script]
+    inputs: [dp2_disagreement_cases, rsp_token, dp02_gallery_script, paper_style_script]
     decisions: [band]
     recipe:
       command: bash -c 'T=$TMPDIR; [ -n "$T" ] || T=/tmp; python src/dp02_gallery.py {inputs.dp2_disagreement_cases} --tier dp2 --ellipse-scale 4 --workers 2 --min-interval 2 --output {output} --band {decisions.band} --size 30 --ncol 4 --per-page 12 --token-file {inputs.rsp_token} --cache-dir "$T/dp2_cutouts"'
@@ -1681,7 +1688,7 @@ outputs:
       the P_SBW bands of the DELIGHT host (> 0.5, t..0.5, < t,
       SBW hostless) over the transients whose DELIGHT position matched a
       candidate.
-    inputs: [dp2_cross_method_metrics, cross_method_matrix_script]
+    inputs: [dp2_cross_method_metrics, cross_method_matrix_script, paper_style_script]
     decisions: []
     recipe:
       command: python src/cross_method_matrix.py --metrics {inputs.dp2_cross_method_metrics} --subset all --output {output}
@@ -1733,7 +1740,7 @@ outputs:
       ellipse (dashed), both at 4 x their axes, the DELIGHT CNN position and
       the DELIGHT-SEx position, and the other members of SBW's credible set (every candidate with P_SBW >= p_true_threshold other than the most probable one, which keeps its solid marker) drawn in the SBW style with transparency, each with its P; the panel title names the survey whose cutout
       DELIGHT used. src/dp02_gallery.py --tier dp2, as dp2_disagreement_gallery.
-    inputs: [dp2_delight_cases, rsp_token, dp02_gallery_script]
+    inputs: [dp2_delight_cases, rsp_token, dp02_gallery_script, paper_style_script]
     decisions: [band]
     recipe:
       command: bash -c 'T=$TMPDIR; [ -n "$T" ] || T=/tmp; python src/dp02_gallery.py {inputs.dp2_delight_cases} --tier dp2 --ellipse-scale 4 --workers 2 --min-interval 2 --output {output} --band {decisions.band} --size 30 --ncol 4 --per-page 12 --token-file {inputs.rsp_token} --cache-dir "$T/dp2_cutouts"'
@@ -1770,7 +1777,7 @@ outputs:
       DP0.2 J optima of the same universe as open diamonds. Real transients
       are on rung 4 where a reference exists; the random positions are the
       ten-per-transient annulus draws of each tier.
-    inputs: [dp02_hostless_metrics, ou24_hostless_metrics, des_hostless_metrics, dp2_hostless_metrics]
+    inputs: [dp02_hostless_metrics, ou24_hostless_metrics, des_hostless_metrics, dp2_hostless_metrics, paper_style_script]
     decisions: [sbw_hostless_cut, dlr_max]
     recipe:
       command: python src/roc_tiers.py --dp02 {inputs.dp02_hostless_metrics} --ou24 {inputs.ou24_hostless_metrics} --des {inputs.des_hostless_metrics} --dp2 {inputs.dp2_hostless_metrics} --hostless-cut {decisions.sbw_hostless_cut} --dlr-max {decisions.dlr_max} --output {output}

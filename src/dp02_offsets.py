@@ -16,20 +16,21 @@ import numpy as np
 import pyarrow.parquet as pq
 
 from dp02_fig import TIER, binned_fraction, load, subtitle
+import paper_style as S
 from dp02_lib import BULGE_DOMINATED_BT, COLORS, HOSTLESS_CUT, P_TRUE, host_offsets, rung, sbw_hostless, sbw_success
 
 EDGES = np.geomspace(0.03, 100, 29)
-XLAB = {"bulge": "offset / bulge $R_e$", "disk": "offset / disk $R_e$",
-        "own": "offset / $R_e$ of dominant component"}
+XLAB = {"bulge": "offset / bulge $R_e$", "disk": "offset / disc $R_e$",
+        "own": "offset / $R_e$ of the dominant component"}
 
 
 def failure_flags(df, cut, t):
     d, h = df.dlr_objectId.to_numpy(), df.host_objectId.to_numpy()
     ok = sbw_success(df, t)
-    return {f"SBW excludes the true host (P < {t:g})": (COLORS["sbw"], "-", ~ok),
-            "DLR host wrong or none": (COLORS["dlr"], "-", d != h),
-            "both: DLR wrong or none and SBW excludes": ("#222222", "-", (d != h) & ~ok),
-            f"SBW hostless (flb < {cut:g})": (COLORS["sbw"], ":", sbw_hostless(df, cut))}
+    return {"true host not in the SBW credible set": (COLORS["sbw"], "-", ~ok),
+            "DLR host is not the true host": (COLORS["dlr"], "-", d != h),
+            "both of the above": ("#222222", "-", (d != h) & ~ok),
+            "SBW hostless call": (COLORS["sbw"], ":", sbw_hostless(df, cut))}
 
 
 def main(argv=None):
@@ -56,9 +57,9 @@ def main(argv=None):
         shapes = f"{TIER[a.tier]} skyCatalog shapes"
     flags = failure_flags(df, cut, t)
     bd = off["bulge_dominated"]
-    classes = [(f"B/T$_i$ > {BULGE_DOMINATED_BT:g}", bd), (f"B/T$_i$ $\\leq$ {BULGE_DOMINATED_BT:g}", ~bd)]
+    classes = [("bulge-dominated hosts", bd), ("disc-dominated hosts", ~bd)]
 
-    fig, axes = plt.subplots(3, 3, figsize=(10.5, 8.4), sharex=True, height_ratios=[3, 3, 2])
+    fig, axes = plt.subplots(3, 3, figsize=(S.FULL, 4.6), sharex=True, sharey="row", height_ratios=[3, 3, 1.6])
     summary = {}
     for j, comp in enumerate(("bulge", "disk", "own")):
         x = off[comp]
@@ -73,20 +74,19 @@ def main(argv=None):
                     summary.setdefault(cname, {})[lab] = {"x": c[ok].round(3).tolist(), "frac": p[ok].round(4).tolist(),
                                                           "n": n[ok].tolist()}
             ax.set_xscale("log"); ax.set_ylim(0, 1.02)
-            ax.set_title(f"{cname} (N = {int(sel.sum()):,})", fontsize=8)
             if j == 0:
-                ax.set_ylabel("fraction of SNe")
+                ax.set_ylabel("fraction")
+                S.panel(ax, f"{TIER[a.tier]}, {cname} ({int(sel.sum()):,})")
         ah = axes[2, j]
         for (cname, sel), color in zip(classes, ["#8c2d04", "#2c7fb8"]):
             ah.hist(x[sel & np.isfinite(x)], bins=EDGES, histtype="step", color=color, label=cname)
         ah.set_yscale("log"); ah.set_xlabel(XLAB[comp])
         if j == 0:
-            ah.set_ylabel("SNe")
-    axes[0, 0].legend(fontsize=7, loc="upper left")
-    axes[2, 0].legend(fontsize=7, loc="upper right")
-    fig.suptitle(f"Failures versus SN offset in host truth half-light radii (elliptical, {shapes})\n"
-                 + subtitle(df), fontsize=8)
-    fig.tight_layout(); fig.savefig(a.output); plt.close(fig)
+            ah.set_ylabel("number")
+    axes[0, 0].legend(loc="upper left")
+    h, l = axes[2, 0].get_legend_handles_labels()
+    fig.legend(h, l, loc="outside lower center", ncol=2, title="number of supernovae per bin")
+    S.save(fig, a.output)
     json.dump(summary, sys.stderr, indent=None)
     print(file=sys.stderr)
 

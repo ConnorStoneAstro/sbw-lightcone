@@ -68,6 +68,8 @@ from matplotlib.backends.backend_pdf import PdfPages  # noqa: E402
 from matplotlib.lines import Line2D  # noqa: E402
 from matplotlib.patches import Ellipse  # noqa: E402
 
+import paper_style  # noqa: E402,F401  (fonts; the galleries are drawn at 9.6 in and printed at the text width)
+
 RSP_BASE = "https://data.lsst.cloud"
 TAP_URL = f"{RSP_BASE}/api/tap"
 CUTOUT_URL = f"{RSP_BASE}/api/cutout/sync"
@@ -88,12 +90,12 @@ SN_COLOR = "#d62728"
 MARKER_STYLES = {
     "sbw": ("o", SBW_COLOR, 13, "SBW most probable"),
     "dlr": ("s", DLR_COLOR, 10, "DLR"),
-    "truth_match": ("D", "black", 16, "MatchesTruth"),
-    "truth_nearest": ("h", GREY, 21, "Nearest to truth host"),
-    "truth_pos": ("+", "#999999", 7, "Truth host position"),
+    "truth_match": ("D", "black", 16, "released truth match"),
+    "truth_nearest": ("h", GREY, 21, "object nearest the true host"),
+    "truth_pos": ("+", "#999999", 7, "true host position"),
     "flip": ("^", "#2ca02c", 11, "SBW most probable, other band"),
-    "delight": ("*", "#9467bd", 16, "DELIGHT (CNN position)"),
-    "sex": ("v", "#2ca02c", 11, "DELIGHT-SEx host"),
+    "delight": ("*", "#9467bd", 16, "DELIGHT position"),
+    "sex": ("v", "#2ca02c", 11, "DELIGHT-SEx object"),
 }
 EXTRA_STYLES = [("v", "#2ca02c"), ("h", "#9467bd"), ("<", "#8c564b"), (">", "#e377c2"), ("*", "#17becf")]
 
@@ -377,7 +379,7 @@ def draw_panel(ax, case, image, error, names, styles, size, args, title=None):
                 fontsize=6, color="#aa0000")
         ax.set_xlim(half, -half), ax.set_ylim(-half, half), ax.set_aspect("equal")
         ax.set_xticks([]), ax.set_yticks([])
-        ax.set_title(title or _title(case), fontsize=7)
+        ax.set_title(title or _title(case), fontsize=9)
         return
     for n in names:
         r, d = case.get(f"{n}_ra"), case.get(f"{n}_dec")
@@ -428,15 +430,22 @@ def draw_panel(ax, case, image, error, names, styles, size, args, title=None):
     ax.annotate("", (cx + L, cy), (cx, cy), arrowprops=dict(arrowstyle="-|>", color=fg, lw=1))
     ax.text(cx, cy + L * 1.15, "N", color=fg, path_effects=halo, ha="center", va="bottom", fontsize=6)
     ax.text(cx + L * 1.15, cy, "E", color=fg, path_effects=halo, ha="right", va="center", fontsize=6)
-    ax.set_title(title or _title(case), fontsize=7)
+    ax.set_title(title or _title(case), fontsize=9)
 
 
 def _title(case) -> str:
-    title = str(case["case_id"])
+    """Panel title from the case label ``class | identifier | statistics ...``: the statistics only, in the
+    paper's symbols (the class is in the caption and the identifier in the cases file)."""
     label = case.get("label")
-    if isinstance(label, str) and label.strip():
-        title += "\n" + textwrap.fill(textwrap.shorten(label, 96, placeholder="..."), 38)
-    return title
+    if not (isinstance(label, str) and label.strip()):
+        return str(case["case_id"])
+    parts = [p.strip() for p in label.split("|")][2:]
+    parts = [p for p in parts if p and p != str(case.get("image_survey", ""))]
+    text = ", ".join(parts)
+    for old, new in (("flb", "$f_{\\mathrm{lb}}$"), ("d_DLR", "$d_{\\mathrm{DLR}}$"), ("P(SBW)", "$P_{\\mathrm{SBW}}$"),
+                     ("P(most prob.)", "$P_{\\mathrm{SBW}}$"), (" nan", " none"), ("P(", "$P$(")):
+        text = text.replace(old, new)
+    return textwrap.fill(text, 44)
 
 
 def render(cases: pd.DataFrame, images: dict, errors: dict, args):
@@ -446,7 +455,7 @@ def render(cases: pd.DataFrame, images: dict, errors: dict, args):
         styles[n] = marker_style(n, n_extra)
         n_extra += n not in MARKER_STYLES
     present = [n for n in names if cases[f"{n}_ra"].notna().any()]
-    handles = [Line2D([], [], ls="none", marker="x", ms=7, mew=1.8, color=SN_COLOR, label="SN")]
+    handles = [Line2D([], [], ls="none", marker="x", ms=7, mew=1.8, color=SN_COLOR, label="transient")]
     handles += [Line2D([], [], ls="none", marker=styles[n][0], ms=min(styles[n][2], 10), mfc="none",
                        mec=styles[n][1], mew=1.4, label=styles[n][3]) for n in present]
     if "sbw_set" in cases.columns and cases["sbw_set"].notna().any():
@@ -465,7 +474,7 @@ def render(cases: pd.DataFrame, images: dict, errors: dict, args):
         views = [(case, src) for _, case in page.iterrows() for src in sources]
         ncol = min(args.ncol, len(views))
         nrow = int(np.ceil(len(views) / ncol))
-        fig, axes = plt.subplots(nrow, ncol, figsize=(2.4 * ncol, 2.75 * nrow + 0.45), squeeze=False,
+        fig, axes = plt.subplots(nrow, ncol, figsize=(2.4 * ncol, 2.6 * nrow + 0.45), squeeze=False,
                                  layout="constrained")
         for ax, (case, src) in zip(axes.flat, views):
             key = (case["case_id"], src)
@@ -474,10 +483,7 @@ def render(cases: pd.DataFrame, images: dict, errors: dict, args):
             draw_panel(ax, case, images.get(key), errors.get(key), names, styles, args.size, args, title)
         for ax in axes.flat[len(views):]:
             ax.axis("off")
-        fig.legend(handles=handles, loc="outside lower center", ncol=len(handles), fontsize=7, frameon=False)
-        fig.suptitle(f"{' | '.join(SOURCE_TITLE[x] for x in sources)} {args.band}-band, {args.size:g}\" cutouts"
-                     + (f", ellipses at {args.ellipse_scale:g} x the drawn axes" if args.ellipse_scale != 1 else "")
-                     + (f" (page {ip + 1}/{len(pages)})" if len(pages) > 1 else ""), fontsize=9)
+        fig.legend(handles=handles, loc="outside lower center", ncol=len(handles), fontsize=9.5, frameon=False)
         if pdf:
             pdf.savefig(fig, dpi=args.dpi)
         else:

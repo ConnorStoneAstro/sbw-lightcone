@@ -19,6 +19,7 @@ import numpy as np
 import pyarrow.parquet as pq
 
 from dp02_fig import load
+import paper_style as S
 from dp02_lib import (COLORS, DLR_MAX, HOSTLESS_CUT, P_TRUE, PLACEMENT, PLACEMENT_LABEL, PROFILES, QUALITY, RADIUS,
                       associate_all, load_candidates, miss_categories, placement, sample_mask, sbw_hostless, wilson)
 
@@ -133,11 +134,11 @@ def compute(a):
 
 STACK = [("true_host", "#4d9221"), ("wrong_host_miss", "#d6604d"), ("wrong_host_not_in_table", "#67001f"),
          ("rejected_true_host_present", "#92c5de"), ("rejected_true_host_not_in_table", "#bababa")]
-SHORT = {"true_host": "hosted, true host recovered",
-         "wrong_host_miss": "hosted, true host available but not recovered",
-         "wrong_host_not_in_table": "hosted, true host not in object table (wrong by construction)",
-         "rejected_true_host_present": "rejected (true host was available)",
-         "rejected_true_host_not_in_table": "rejected (true host not in object table)"}
+SHORT = {"true_host": "true host recovered",
+         "wrong_host_miss": "wrong host, true host available",
+         "wrong_host_not_in_table": "wrong host, true host not in the object table",
+         "rejected_true_host_present": "hostless, true host available",
+         "rejected_true_host_not_in_table": "hostless, true host not in the object table"}
 
 
 def figure(a):
@@ -148,7 +149,7 @@ def figure(a):
     pl = res["placement"]
     n = pl["n_detectable"]
     t = res["p_true_threshold"]
-    fig, ax = plt.subplots(figsize=(9.2, 4.6))
+    fig, ax = plt.subplots(figsize=(S.FULL, 2.5))
     lo = max(0.0, np.floor((min(pl[m]["true_host"]["frac"] for m in ("sbw", "dlr")) - 0.03) * 20) / 20)
     gap = 1.9 if a.legend == "outside" else 1.0   # room for the labels before the next bar
     xs = [0.0, gap]
@@ -156,27 +157,26 @@ def figure(a):
         bottom = 0.0
         for c, color in STACK:
             f = pl[m][c]["frac"]
-            ax.bar(xs[i], f, bottom=bottom, color=color, width=0.6, label=SHORT[c] if i == 0 else None)
+            ax.bar(xs[i], f, bottom=bottom, color=color, width=0.6, label=SHORT[c] if i == 0 else None,
+                   edgecolor="white", linewidth=0.6)
             label = f"{100 * f:.2f}%"
             if "of_hosted" in pl[m][c] and c != "true_host":
                 label += f" ({100 * pl[m][c]['of_hosted']:.2f}% of hosted)"
             if bottom + f > lo and f > 0.0015:
-                ax.text(xs[i] + 0.33, max(bottom + f / 2, lo + 0.004), label, fontsize=6.5, va="center")
+                ax.text(xs[i] + 0.34, max(bottom + f / 2, lo + 0.004), label, fontsize=S.SMALL, va="center")
             bottom += f
-    ax.set_xticks(xs, [f"{m.upper()}\nhosted {100 * pl[m]['frac_hosted']:.1f}%\ncontam. {100 * pl[m]['contamination']['of_hosted']:.2f}%"
-                           for m in ("sbw", "dlr")], fontsize=7.5)
-    ax.set_ylim(lo, 1.0); ax.set_ylabel(f"fraction of detectable SNe (N = {n:,})")
+    ax.set_xticks(xs, [f"{m.upper()}\nhost assigned {100 * pl[m]['frac_hosted']:.1f}%\ncontamination {100 * pl[m]['contamination']['of_hosted']:.2f}%"
+                           for m in ("sbw", "dlr")])
+    ax.set_ylim(lo, 1.0); ax.set_ylabel("fraction of the sample")
     if a.legend == "outside":
-        ax.set_xlim(-0.5, gap + 2.0)
-        ax.legend(fontsize=6.5, loc="upper left", bbox_to_anchor=(1.0, 1.0), frameon=False)
-        ax.text(1.02, 0.66, f"recovered: SBW $P$(true host) $\\geq$ {t:g}\n(in the credible set); DLR host = true host\n\n"
-                            "contam. = not recovered, either cause,\nover the hosted SNe", transform=ax.transAxes, fontsize=6.5, va="top")
+        ax.set_xlim(-0.5, gap + 1.5)
+        ax.legend(loc="upper left", bbox_to_anchor=(1.0, 1.0), title="Outcome", alignment="left", reverse=True)
     else:
         ax.set_xlim(-0.5, 3.1)
-        ax.legend(fontsize=6.5, loc="center right")
-    ax.grid(axis="x", visible=False)
-    ax.set_title("How SNe are placed with a host", fontsize=10, loc="left")
-    fig.tight_layout(); fig.savefig(a.output); plt.close(fig)
+        ax.legend(loc="center right", reverse=True)
+    ax.grid(axis="x", visible=False); ax.tick_params(axis="x", length=0)
+    S.panel(ax, f"{S.SIM.get(res.get('tier'), res.get('tier'))}: {n:,} supernovae")
+    S.save(fig, a.output)
 
 
 def main(argv=None):

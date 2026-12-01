@@ -11,10 +11,10 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-from dp02_fig import plt as _plt  # noqa: F401  (rcParams)
+import paper_style as S
 from dp02_lib import COLORS, DLR_MAX, HOSTLESS_CUT
 
-TIERS = [("dp02", "DC2 / DP0.2"), ("ou24", "OpenUniverse2024"), ("des", "DES-SN5YR"), ("dp2", "Rubin DP2")]
+TIERS = [(k, S.SIM[k]) for k in ("dp02", "ou24", "des", "dp2")]
 
 
 def point(m, rule, t):
@@ -34,27 +34,34 @@ def main(argv=None):
     ap.add_argument("--output", required=True)
     a = ap.parse_args(argv)
     cut, dmax = HOSTLESS_CUT[a.hostless_cut], DLR_MAX[a.dlr_max]
-    fig, axes = plt.subplots(1, 4, figsize=(13.0, 3.6), sharey=True)
+    from matplotlib.lines import Line2D
+    fig, axes = plt.subplots(1, 4, figsize=(S.FULL, 2.55), sharey=True, sharex=True)
     for ax, (key, name) in zip(axes, TIERS):
         m = json.load(open(getattr(a, key)))
         c = m["curves"]
-        ax.plot(c["flb_best"]["real_kept"], c["flb_best"]["random_rejected"], color=COLORS["sbw"], label="SBW, flb_best < t")
-        ax.plot(c["d_dlr_min"]["real_kept"], c["d_dlr_min"]["random_rejected"], color=COLORS["dlr"], label="DLR, $d_{DLR,\\min}$ > t")
-        for rule, t, col, lab in (("flb_best", cut, COLORS["sbw"], f"flb_best = {cut:g}"), ("d_dlr_min", dmax, COLORS["dlr"], f"$d_{{DLR}}$ = {dmax:g}")):
-            k, r = point(m, rule, t)
-            ax.plot(k, r, "o", color=col, ms=6, mec="black", mew=0.6, label=f"{lab}: kept {100 * k:.1f}%, rej. {100 * r:.1f}%")
+        ax.plot(c["flb_best"]["real_kept"], c["flb_best"]["random_rejected"], color=COLORS["sbw"])
+        ax.plot(c["d_dlr_min"]["real_kept"], c["d_dlr_min"]["random_rejected"], color=COLORS["dlr"])
         opt = m["dp02_optima_transfer"]["dp02_optima"]
-        for rule, col, lab in (("flb_best", COLORS["sbw"], "flb_best"), ("d_dlr_min", COLORS["dlr"], "$d_{DLR}$")):
-            t = opt[rule]
+        for rule, col in (("flb_best", COLORS["sbw"]), ("d_dlr_min", COLORS["dlr"])):
+            k, r = point(m, rule, opt[rule])
+            ax.plot(k, r, "D", color="white", ms=4.5, mec=col, mew=1.0, zorder=3)
+        for rule, t, col in (("flb_best", cut, COLORS["sbw"]), ("d_dlr_min", dmax, COLORS["dlr"])):
             k, r = point(m, rule, t)
-            ax.plot(k, r, "D", color="none", ms=6, mec=col, mew=1.2, label=f"DP0.2 J optimum {lab} = {t:.3g}")
-        ax.set_xlim(0.5, 1.002); ax.set_ylim(0, 1.02)
-        ax.set_title(f"{name}  (N = {m['n_real']:,} real, {m['n_random']:,} random)", fontsize=8)
-        ax.set_xlabel("fraction of real transients kept")
-        ax.legend(fontsize=6, loc="lower left")
+            ax.plot(k, r, "o", color=col, ms=4.5, mec="black", mew=0.5, zorder=4)
+        ax.set_xlim(0.5, 1.005); ax.set_ylim(0, 1.02)
+        ax.set_xticks([0.5, 0.6, 0.7, 0.8, 0.9, 1.0], ["0.5", "", "0.7", "", "0.9", ""])
+        S.panel(ax, name)
+    fig.supxlabel("fraction of transients kept as hosted", fontsize=8)
     axes[0].set_ylabel("fraction of random positions rejected")
-    fig.suptitle("Hostless indicators on every tier: random positions rejected versus real transients kept", fontsize=9)
-    fig.tight_layout(); fig.savefig(a.output); plt.close(fig)
+    opt = json.load(open(getattr(a, "dp02")))["dp02_optima_transfer"]["dp02_optima"]
+    handles = [Line2D([], [], color=COLORS["sbw"], label=f"SBW, threshold on {S.FLB}"),
+               Line2D([], [], color=COLORS["dlr"], label=f"DLR, threshold on the smallest {S.DDLR}"),
+               Line2D([], [], ls="none", marker="o", color="#888888", mec="black", mew=0.5, ms=4.5,
+                      label=f"fixed: {S.FLB} = {cut:g}, {S.DDLR} = {dmax:g}"),
+               Line2D([], [], ls="none", marker="D", color="white", mec="#555555", mew=1.0, ms=4.5,
+                      label=f"DC2 optimum: {S.FLB} = {opt['flb_best']:.3f}, {S.DDLR} = {opt['d_dlr_min']:.1f}")]
+    fig.legend(handles=handles, loc="outside upper center", ncol=2, columnspacing=2.0)
+    S.save(fig, a.output)
 
 
 if __name__ == "__main__":

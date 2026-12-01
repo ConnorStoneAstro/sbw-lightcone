@@ -23,6 +23,7 @@ import pyarrow.compute as pc
 import pyarrow.parquet as pq
 
 from dp02_fig import load
+import paper_style as S
 from dp02_gallery import (RateLimiter, _session, fetch_cutout, load_tokens, patch_table, read_image, stretch,
                           tangent_offsets)
 from dp02_lib import COLORS, GAUSS_HALF_LIGHT, PIX, host_offsets, moment_shape
@@ -212,23 +213,22 @@ def main(argv=None):
         raise SystemExit("--token-file is needed for the figure")
     print(json.dumps({"elongated": summ, "examples": ex[excols].round(3).to_dict(orient="records")}), file=sys.stderr)
 
-    fig = plt.figure(figsize=(12.5, 5.6))
-    gs = fig.add_gridspec(2, 5, width_ratios=[1.5, 0.15, 1, 1, 1])
+    fig = plt.figure(figsize=(S.FULL, 3.4))
+    gs = fig.add_gridspec(2, 5, width_ratios=[1.7, 0.05, 1, 1, 1])
     ah = fig.add_subplot(gs[:, 0])
     edges = np.linspace(-90, 90, 37)
-    for name, ref, color, ls in (("relative to the pipeline moment PA", sel.pa_mom, COLORS["dlr"], "-"),
-                                 ("relative to the mirrored moment PA (-PA)", -sel.pa_mom, COLORS["sbw"], "-"),
-                                 ("relative to the cosmoDC2 PA (+PA)", sel.pa_true, "black", ":")):
+    for name, ref, color, ls in (("measured major axis", sel.pa_mom, COLORS["dlr"], "-"),
+                                 ("mirror image of the measured axis", -sel.pa_mom, COLORS["sbw"], "-"),
+                                 ("truth-catalogue major axis", sel.pa_true, "black", ":")):
         d = fold(sel.psi - ref)
-        ah.hist(d, bins=edges, histtype="step", color=color, ls=ls, lw=1.6, density=True,
-                label=f"{name}\n<cos 2Δ> = {np.mean(np.cos(np.radians(2 * d))):.2f}")
+        ah.hist(d, bins=edges, histtype="step", color=color, ls=ls, lw=1.1, density=True,
+                label=f"{name}\n$\\langle\\cos 2\\Delta\\rangle$ = {np.mean(np.cos(np.radians(2 * d))):.2f}")
     ah.axhline(1 / 180, color=COLORS["ref"], lw=0.8, ls="--")
-    ah.set_xlabel("SN offset angle minus host PA [deg]"); ah.set_ylabel("density")
+    ah.set_xlabel("supernova offset angle minus major axis, $\\Delta$ [deg]"); ah.set_ylabel("density")
+    ah.set_ylim(0, 1.45 * ah.get_ylim()[1])
     ah.set_xlim(-90, 90); ah.set_xticks(np.arange(-90, 91, 30))
-    ah.legend(fontsize=7, loc="upper left")
-    ah.set_title(f"elongated hosts (q < {Q_MAX:g} in truth and moments), SN beyond {OFF_MIN:g} $R_e$: "
-                 f"N = {len(sel):,}\nmedian |PA$_{{mom}}$ + PA$_{{cosmoDC2}}$| = "
-                 f"{summ['moment_pa_plus_cosmodc2_pa_median_abs_deg']:.1f} deg", fontsize=8)
+    ah.legend(fontsize=S.SMALL, loc="upper left")
+    S.panel(ah, f"DC2: {len(sel):,} elongated hosts")
 
     tap_token, image_token = load_tokens(a.token_file)
     cache = Path(a.cache_dir)
@@ -247,22 +247,20 @@ def main(argv=None):
             cra, cdec = wcs.wcs_pix2world(xx, yy, 0)
             e_, n_ = tangent_offsets(cra, cdec, r.host_ra, r.host_dec)
             ax.pcolormesh(e_, n_, stretch(data, "asinh", 20, 99.7), cmap="gray_r", shading="flat", rasterized=True)
-        ellipse(ax, 0, 0, 2 * r.re, 2 * r.re * r.q_true, r.pa_true, color="black", ls=":", lw=1.4)
-        ellipse(ax, 0, 0, 2 * GAUSS_HALF_LIGHT * r.a_mom, 2 * GAUSS_HALF_LIGHT * r.b_mom, r.pa_mom, color=COLORS["dlr"], lw=1.2)
+        ellipse(ax, 0, 0, 2 * r.re, 2 * r.re * r.q_true, r.pa_true, color="black", ls=":", lw=1.0)
+        ellipse(ax, 0, 0, 2 * GAUSS_HALF_LIGHT * r.a_mom, 2 * GAUSS_HALF_LIGHT * r.b_mom, r.pa_mom, color=COLORS["dlr"], lw=1.0)
         se, sn_ = tangent_offsets(r.sn_ra, r.sn_dec, r.host_ra, r.host_dec)
-        ax.plot(se, sn_, "x", ms=9, mew=2, color="#d62728")
+        ax.plot(se, sn_, "x", ms=6, mew=1.5, color="#d62728")
         h = size / 2
         ax.set_xlim(h, -h); ax.set_ylim(-h, h); ax.set_aspect("equal"); ax.set_xticks([]); ax.set_yticks([])
         ax.grid(False)
-        ax.set_title(f"SN {r.sn_id}: $R_e$ {r.re:.1f}\", q {r.q_true:.2f}\nPA$_{{cosmoDC2}}$ {r.pa_true:.0f}°, "
-                     f"PA$_{{mom}}$ {r.pa_mom:.0f}°, P(true) {np.nan_to_num(r.p_sbw_true):.2f}", fontsize=7)
-    fig.legend(handles=[plt.Line2D([], [], color="black", ls=":", label="cosmoDC2 ellipse (+PA), 2 $R_e$"),
-                        plt.Line2D([], [], color=COLORS["dlr"], label="pipeline moment ellipse, 2 half-light"),
-                        plt.Line2D([], [], ls="none", marker="x", color="#d62728", mew=2, label="SN")],
-               loc="lower right", ncol=3, fontsize=7, frameon=False)
-    fig.suptitle(f"DC2 placed SNe on the mirror image of the rendered galaxy ({a.band} band moments and deepCoadd cutouts, "
-                 "north up, east left)", fontsize=9)
-    fig.tight_layout(rect=(0, 0.04, 1, 1))
+        for s_ in ax.spines.values():
+            s_.set_visible(True)
+        ax.set_title(f"$R_e$ = {r.re:.1f}\", $q$ = {r.q_true:.2f}", fontsize=7)
+    fig.legend(handles=[plt.Line2D([], [], color="black", ls=":", label="truth-catalogue ellipse, 2 $R_e$"),
+                        plt.Line2D([], [], color=COLORS["dlr"], label="measured ellipse, 2 half-light radii"),
+                        plt.Line2D([], [], ls="none", marker="x", color="#d62728", mew=1.5, label="supernova")],
+               loc="outside lower right", ncol=3)
     with PdfPages(a.output) as pdf:
         pdf.savefig(fig); plt.close(fig)
         if a.radius_page:

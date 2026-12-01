@@ -21,7 +21,9 @@ from dp02_lib import (CAL_EDGES, COLORS, DLR_MAX, HOSTLESS_CUT, P_TRUE, RUNGS, R
                       sbw_success,
                       rung_counts, rung_mask, sbw_hostless, wilson)
 
-TIER = {"dp02": "DC2", "ou24": "OU2024", "dp2": "DP2"}
+import paper_style as S   # noqa: E402  (sets rcParams)
+
+TIER = {k: S.SIM[k] for k in ("dp02", "ou24", "dp2")}
 LABEL = {"tier": "DC2"}   # set from --tier; the figure titles name the simulation
 RUNG = {"rung": "auto"}   # set from --rung: auto = rung 4 where the table has reference hosts, none on DP2
 
@@ -34,9 +36,6 @@ def at_rung(df):
         return df
     return rung(df, 4 if r == "auto" else int(r))
 
-plt.rcParams.update({"font.size": 9, "axes.grid": True, "grid.alpha": 0.25, "grid.linewidth": 0.5,
-                     "axes.spines.top": False, "axes.spines.right": False, "lines.linewidth": 1.5,
-                     "legend.frameon": False, "figure.dpi": 120})
 
 
 def load(path):
@@ -117,37 +116,37 @@ def recovery(df, out, hostless_cut, rnd, p_threshold):
         json.dump(res, f, indent=2, default=float)
 
 
-def plot_calibration(ax, df, cut, label=None, color=COLORS["sbw"], log=True):
+def plot_calibration(ax, df, cut, label=None, color=COLORS["sbw"], log=True, note=True):
     cc, ece, nsn = calibration_curve(df, cut)
     cc = cc[cc.n_cand > 0]
     lim = (CAL_EDGES[0] * 0.8, 1.05)
-    ax.plot(lim, lim, color=COLORS["ref"], lw=1, ls="--", zorder=1)
+    ax.plot(lim, lim, color=COLORS["ref"], lw=0.8, ls="--", zorder=1)
     ax.errorbar(cc.p_mean, cc.frac_true, yerr=[np.clip(cc.frac_true - cc.lo, 0, None), np.clip(cc.hi - cc.frac_true, 0, None)],
-                fmt="o", ms=4, color=color, capsize=2, lw=1, label=label)
+                fmt="o", ms=3, color=color, capsize=1.5, lw=0.8, label=label)
     if log:
         ax.set_xscale("log"); ax.set_yscale("log")
     ax.set_xlim(*lim); ax.set_ylim(*lim)
-    ax.set_xlabel("$P_{\\mathrm{SBW}}$ of a candidate"); ax.set_ylabel("fraction of candidates that are the true host")
-    ax.text(0.03, 0.95, f"calibration error {ece:.3f} per SN\nN = {nsn:,} hosted SNe", transform=ax.transAxes, va="top", fontsize=8)
+    ax.set_xlabel(f"{S.PSBW} of a candidate"); ax.set_ylabel("fraction that are the true host")
+    if note:
+        ax.text(0.04, 0.96, f"calibration error {ece:.3f}\n{nsn:,} supernovae", transform=ax.transAxes, va="top", fontsize=7)
     return cc, ece
 
 
 def calibration(df, out, hostless_cut):
     cut = HOSTLESS_CUT[hostless_cut]
-    fig, axes = plt.subplots(2, 2, figsize=(8.0, 5.6), height_ratios=[3, 1], sharex="col")
+    fig, axes = plt.subplots(2, 2, figsize=(S.FULL, 3.5), height_ratios=[3, 1], sharex="col")
     (ax, az), (ah, ahz) = axes
     cc, ece = plot_calibration(ax, df, cut)
-    plot_calibration(az, df, cut, log=False)
-    az.set_xlim(0.45, 1.02); az.set_ylim(0.45, 1.02); az.set_ylabel(""); az.set_title("P > 0.5, linear", fontsize=8)
+    plot_calibration(az, df, cut, log=False, note=False)
+    az.set_xlim(0.45, 1.02); az.set_ylim(0.45, 1.02); az.set_ylabel("")
+    S.panel(ax, LABEL["tier"]); S.panel(az, f"{S.PSBW} > 0.5, linear axes")
     ax.set_xlabel(""); az.set_xlabel("")
     for axis in (ah, ahz):
         axis.bar(cc.p_mean, cc.n_cand, width=0.08 * cc.p_mean if axis is ah else 0.012, color=COLORS["ref"], alpha=0.5, label="candidates")
         axis.bar(cc.p_mean, cc.n_true, width=0.05 * cc.p_mean if axis is ah else 0.008, color=COLORS["sbw"], alpha=0.8, label="true hosts")
-        axis.set_yscale("log"); axis.set_xlabel("$P_{\\mathrm{SBW}}$ of a candidate")
-    ah.set_xscale("log"); ah.set_ylabel("per bin"); ah.legend(fontsize=7, loc="upper left")
-    fig.suptitle(f"SBW calibration on {LABEL['tier']} truth, every candidate with P > {CAL_EDGES[0]:g}\n"
-                 f"SNe SBW keeps as hosted (flb_best >= {cut:g}) whose true host is a surviving candidate (rung 4)\n" + subtitle(df), fontsize=8)
-    fig.tight_layout(); fig.savefig(out); plt.close(fig)
+        axis.set_yscale("log"); axis.set_xlabel(f"{S.PSBW} of a candidate")
+    ah.set_xscale("log"); ah.set_ylabel("number per bin"); ah.legend(loc="upper left", ncol=2)
+    S.save(fig, out)
 
 
 def agreement_matrix(df, out, hostless_cut, rnd, p_threshold, survivors_only=True):
@@ -159,44 +158,25 @@ def agreement_matrix(df, out, hostless_cut, rnd, p_threshold, survivors_only=Tru
     if survivors_only:
         df = at_rung(df)
     pr, dc = prob_rows(df, cut, t), dlr_cols(df)
-    rows = [("$P_{\\mathrm{SBW}}$(true) > 0.5", pr["p_gt_0p5"]),
-            (f"$P_{{\\mathrm{{SBW}}}}$(true)\nin [{t:g}, 0.5]", pr["p_t_to_0p5"]),
-            (f"$P_{{\\mathrm{{SBW}}}}$(true) < {t:g}\n(excluded)", pr["p_lt_t"]),
-            (f"SBW: no host\n(flb < {cut:g})", pr["sbw_hostless"])]
-    cols = [("DLR host = true", dc["dlr_true"]), ("DLR host wrong", dc["dlr_wrong"]), ("DLR: no host", dc["dlr_hostless"])]
+    rows = [(f"{S.PSBW}(true) > 0.5", pr["p_gt_0p5"]),
+            (f"{t:g} $\\leq$ {S.PSBW}(true) $\\leq$ 0.5", pr["p_t_to_0p5"]),
+            (f"{S.PSBW}(true) < {t:g}", pr["p_lt_t"]),
+            ("SBW: hostless", pr["sbw_hostless"])]
+    cols = [("true host", dc["dlr_true"]), ("another object", dc["dlr_wrong"]), ("hostless", dc["dlr_hostless"])]
     n = len(df)
     M = np.array([[int((r & c).sum()) for _, c in cols] for _, r in rows])
-    fig, (ax, ar) = plt.subplots(1, 2, figsize=(9.8, 5.0), width_ratios=[3, 2.2])
-    ax.imshow(M / n, cmap="Blues", vmin=0, vmax=1, aspect="auto")
-    for i in range(len(rows)):
-        for j in range(len(cols)):
-            ax.text(j, i, f"{M[i, j]:,}\n{100 * M[i, j] / n:.2f}%", ha="center", va="center", fontsize=8,
-                    color="white" if M[i, j] / n > 0.5 else "black")
-    ax.set_xticks(range(3), [c for c, _ in cols]); ax.set_yticks(range(len(rows)), [r for r, _ in rows])
-    ax.grid(False)
-    pt = np.where(pr["sbw_hostless"], 0.0, p_true(df))
-    ax.set_title(f"real SNe whose true host passed cat1 + cat2 (rung 4): N = {n:,} of {full:,} in the sample ({100 * n / full:.1f}%)\n"
-                 f"DLR host in SBW's credible set ($P \\geq$ {t:g}) {100 * dlr_in_sbw_set(df, t).mean():.2f}%", fontsize=8)
-    ax.set_xlabel(f"mean $P_{{\\mathrm{{SBW}}}}$(true) with the hostless cut {100 * pt.mean():.2f}%; "
-                  f"DLR recovery {100 * df.dlr_correct.mean():.2f}%", fontsize=8)
+    fig, (ax, ar) = plt.subplots(1, 2, figsize=(S.FULL, 2.7), width_ratios=[3, 2])
+    S.matrix(ax, M, n, [r for r, _ in rows], [c for c, _ in cols])
+    S.panel(ax, f"{LABEL['tier']}: {n:,} supernovae with a usable true host")
+    ax.set_xlabel("DLR outcome")
     # random positions: no host exists, so hostless is the correct answer
     hr = sbw_hostless(rnd, cut); dr = rnd["dlr_objectId"].to_numpy() < 0
-    rrows = [("SBW: no host\n(correct)", hr), ("SBW assigns host\n(wrong)", ~hr)]
-    rcols = [("DLR: no host\n(correct)", dr), ("DLR assigns host\n(wrong)", ~dr)]
     nr = len(rnd)
-    R = np.array([[int((r & c).sum()) for _, c in rcols] for _, r in rrows])
-    ar.imshow(R / nr, cmap="Greys", vmin=0, vmax=1.6, aspect="auto")
-    for i in range(2):
-        for j in range(2):
-            ar.text(j, i, f"{R[i, j]:,}\n{100 * R[i, j] / nr:.2f}%", ha="center", va="center", fontsize=8)
-    ar.set_xticks(range(2), [c for c, _ in rcols]); ar.set_yticks(range(2), [r for r, _ in rrows])
-    ar.grid(False)
-    ar.set_title(f"random positions (N = {nr:,})", fontsize=8)
-    ar.set_xlabel(f"correctly rejected: SBW {100 * hr.mean():.2f}%, DLR {100 * dr.mean():.2f}%", fontsize=8)
-    fig.suptitle("SBW probability of the true host vs DLR on SNe whose true host survived the catalogue and object-table cuts; "
-                 "same hostless cuts on random positions\n"
-                 + subtitle(df), fontsize=8)
-    fig.tight_layout(); fig.savefig(out); plt.close(fig)
+    R = np.array([[int((r & c).sum()) for c in (dr, ~dr)] for r in (hr, ~hr)])
+    S.matrix(ar, R, nr, ["SBW: hostless", "SBW: host\nassigned"], ["hostless", "host assigned"])
+    S.panel(ar, f"{nr:,} random positions")
+    ar.set_xlabel("DLR outcome")
+    S.save(fig, out)
 
 
 def binned_fraction(x, flag, edges):
@@ -224,33 +204,33 @@ def binned_mean(x, y, edges):
 def agreement_vs_ddlr(df, out, p_threshold):
     t = P_TRUE[p_threshold]
     df = at_rung(df)
-    fig, axes = plt.subplots(2, 2, figsize=(7.5, 4.8), height_ratios=[3, 1], sharex="col")
-    for j, (col, lab) in enumerate([("d_dlr_true", "$d_{DLR}$ of the true host"), ("d_dlr_min", "smallest $d_{DLR}$ (DLR host)")]):
+    fig, axes = plt.subplots(2, 2, figsize=(S.COL, 3.1), height_ratios=[3, 1], sharex="col", sharey="row")
+    for j, (col, lab) in enumerate([("d_dlr_true", f"{S.DDLR} of the true host"), ("d_dlr_min", f"smallest {S.DDLR}")]):
         x = df[col].to_numpy(dtype=float)
         edges = np.linspace(0, 6, 25)
         c, p, lo, hi, n = binned_fraction(x, dlr_in_sbw_set(df, t), edges)
         ax = axes[0, j]
-        ax.fill_between(c, lo, hi, color=COLORS["agree"], alpha=0.2, step=None)
-        ax.plot(c, p, color=COLORS["agree"], label=f"DLR host in SBW's credible set ($P \\geq$ {t:g})")
+        ax.fill_between(c, lo, hi, color=COLORS["agree"], alpha=0.2, lw=0)
+        ax.plot(c, p, color=COLORS["agree"], label="DLR host in the SBW credible set")
         c2, p2, _ = binned_mean(x, p_true(df), edges)
-        ax.plot(c2, p2, color=COLORS["sbw"], label="mean $P_{\\mathrm{SBW}}$(true host)")
+        ax.plot(c2, p2, color=COLORS["sbw"], label=f"mean {S.PSBW}(true host)")
         c3, p3, lo3, hi3, _ = binned_fraction(x, df.dlr_correct.to_numpy(), edges)
         ax.plot(c3, p3, color=COLORS["dlr"], label="DLR host = true host")
-        ax.set_ylim(0, 1.02); ax.set_ylabel("fraction")
-        ax.axvline(float(df.attrs.get("dlr_max", "d4")[1:]), color=COLORS["ref"], ls=":", lw=1)
-        if j == 0:
-            ax.legend(fontsize=7, loc="lower left")
+        ax.set_ylim(0, 1.02)
+        ax.axvline(float(df.attrs.get("dlr_max", "d4")[1:]), color=COLORS["ref"], ls=":", lw=0.8)
         axes[1, j].bar(c, n, width=edges[1] - edges[0], color=COLORS["ref"], alpha=0.5)
-        axes[1, j].set_yscale("log"); axes[1, j].set_xlabel(lab); axes[1, j].set_ylabel("SNe")
-    fig.suptitle("SBW-DLR agreement versus $d_{DLR}$\n" + subtitle(df), fontsize=8)
-    fig.tight_layout(); fig.savefig(out); plt.close(fig)
+        axes[1, j].set_yscale("log"); axes[1, j].set_xlabel(lab)
+    axes[0, 0].set_ylabel("fraction"); axes[1, 0].set_ylabel("number")
+    h, l = axes[0, 0].get_legend_handles_labels()
+    fig.legend(h, l, loc="outside upper center", ncol=1, title=LABEL["tier"])
+    S.save(fig, out)
 
 
 XSPEC = {
-    "ddlr": ("d_dlr_true", "$d_{DLR}$ of the true host", np.linspace(0, 6, 25), False),
-    "separation": ("sep_true", "SN-host separation [arcsec]", np.geomspace(0.05, 30, 25), True),
+    "ddlr": ("d_dlr_true", "$d_{\\mathrm{DLR}}$ of the true host", np.linspace(0, 6, 25), False),
+    "separation": ("sep_true", "supernova-host separation [arcsec]", np.geomspace(0.05, 30, 25), True),
     "host_mag": ("host_mag_r", "true host $r$ [mag]", np.linspace(16, 29, 27), False),
-    "redshift": ("sn_redshift", "SN redshift", np.linspace(0, 1.5, 31), False),
+    "redshift": ("sn_redshift", "supernova redshift", np.linspace(0, 1.5, 31), False),
 }
 
 
@@ -261,24 +241,26 @@ def recovery_vs(df, out, xkey, p_threshold):
     x = df[col].to_numpy(dtype=float)
     if xkey == "redshift" and np.nanmax(x) > edges[-1]:   # OU2024 transients reach z ~ 3
         edges = np.linspace(0, 3, 31)
-    fig, (ax, ah) = plt.subplots(2, 1, figsize=(4.8, 4.6), height_ratios=[3, 1], sharex=True)
+    fig, (ax, ah) = plt.subplots(2, 1, figsize=(S.COL, 2.7), height_ratios=[3, 1], sharex=True)
     c, m, se = binned_mean(x, p_true(df), edges)
-    ax.fill_between(c, m - se, m + se, color=COLORS["sbw"], alpha=0.15)
-    ax.plot(c, m, color=COLORS["sbw"], label="mean $P_{\\mathrm{SBW}}$(true host)")
+    ax.fill_between(c, m - se, m + se, color=COLORS["sbw"], alpha=0.15, lw=0)
+    ax.plot(c, m, color=COLORS["sbw"], label=f"mean {S.PSBW}(true host)")
     c, p, lo, hi, n = binned_fraction(x, sbw_success(df, t), edges)
-    ax.plot(c, p, color=COLORS["sbw"], ls="--", lw=1, label=f"$P_{{\\mathrm{{SBW}}}}$(true host) $\\geq$ {t:g} (in the credible set)")
+    ax.plot(c, p, color=COLORS["sbw"], ls="--", lw=0.9, label="true host in the SBW credible set")
     c, p, lo, hi, n = binned_fraction(x, df.dlr_correct.to_numpy(), edges)
-    ax.fill_between(c, lo, hi, color=COLORS["dlr"], alpha=0.15)
+    ax.fill_between(c, lo, hi, color=COLORS["dlr"], alpha=0.15, lw=0)
     ax.plot(c, p, color=COLORS["dlr"], label="DLR host = true host")
     c, p, lo, hi, n = binned_fraction(x, dlr_in_sbw_set(df, t), edges)
-    ax.plot(c, p, color=COLORS["agree"], ls=":", lw=1, label=f"DLR host in SBW's credible set ($P \\geq$ {t:g})")
-    ax.set_ylim(0, 1.02); ax.set_ylabel("fraction"); ax.legend(fontsize=7, loc="lower left")
+    ax.plot(c, p, color=COLORS["agree"], ls=":", lw=0.9, label="DLR host in the SBW credible set")
+    ax.set_ylim(0, 1.02); ax.set_ylabel("fraction")
+    if xkey in ("separation", "ddlr"):   # one legend per row of the paper figure
+        ax.legend(loc="lower left")
     ah.bar(c, n, width=np.diff(edges), color=COLORS["ref"], alpha=0.5)
-    ah.set_yscale("log"); ah.set_ylabel("SNe"); ah.set_xlabel(lab)
+    ah.set_yscale("log"); ah.set_ylabel("number"); ah.set_xlabel(lab)
     if logx:
         ax.set_xscale("log")
-    fig.suptitle(f"Host recovery on {LABEL['tier']} truth\n" + subtitle(df), fontsize=8)
-    fig.tight_layout(); fig.savefig(out); plt.close(fig)
+    S.panel(ax, LABEL["tier"])
+    S.save(fig, out)
 
 
 def p_true_host(df, out, p_threshold):
@@ -289,17 +271,17 @@ def p_true_host(df, out, p_threshold):
     ok = np.isfinite(p) & (p > 0)
     lp = np.log10(np.clip(p, 1e-12, 1))
     edges = np.linspace(-12, 0, 49)
-    fig, ax = plt.subplots(figsize=(4.8, 3.4))
+    fig, ax = plt.subplots(figsize=(S.COL, 2.5))
     ax.hist(lp[ok & (p >= t)], bins=edges, color=COLORS["sbw"], alpha=0.7, label=f"$P \\geq$ {t:g}: true host in the credible set")
     ax.hist(lp[ok & (p < t)], bins=edges, color=COLORS["dlr"], alpha=0.7, label=f"$P$ < {t:g}: true host excluded")
     ax.axvline(np.log10(t), color=COLORS["ref"], ls=":", lw=1)
-    ax.set_yscale("log"); ax.set_xlabel("$\\log_{10} P_{\\mathrm{SBW}}$(true host)"); ax.set_ylabel("SNe")
+    ax.set_yscale("log"); ax.set_xlabel("$\\log_{10} P_{\\mathrm{SBW}}$(true host)"); ax.set_ylabel("number of supernovae")
     nz = int((np.isfinite(p) & (p <= 0)).sum())
-    ax.text(0.02, 0.95, f"P = 0: {nz:,}; P < {t:g}: {int((np.nan_to_num(p) < t).sum()):,}\nrung 4: {len(df):,} of {n2:,} sample SNe",
+    ax.text(0.02, 0.95, f"P = 0: {nz:,}; P < {t:g}: {int((np.nan_to_num(p) < t).sum()):,}\nusable hosts: {len(df):,} of {n2:,}",
             transform=ax.transAxes, va="top", fontsize=7)
     ax.legend(fontsize=7, loc="upper left", bbox_to_anchor=(0.0, 0.8))
-    fig.suptitle("Probability SBW gives the true host\n" + subtitle(df), fontsize=8)
-    fig.tight_layout(); fig.savefig(out); plt.close(fig)
+    S.panel(ax, LABEL["tier"])
+    S.save(fig, out)
 
 
 # ---------------------------------------------------------------- hostless indicator
@@ -435,7 +417,7 @@ def hostless_indicator(df, rnd, out, hostless_cut, dlr_max, p_threshold=None):
     df = at_rung(df)
     own_optima(df, rnd)
     cut, dmax = HOSTLESS_CUT[hostless_cut], DLR_MAX[dlr_max]
-    fig, axes = plt.subplots(2, 2, figsize=(8.4, 7.0))
+    fig, axes = plt.subplots(2, 2, figsize=(S.FULL, 5.6))
     (aa, ab), (ac, ad) = axes
     # (a) flb_best distributions
     edges = np.geomspace(1e-4, 1, 41)
@@ -443,62 +425,62 @@ def hostless_indicator(df, rnd, out, hostless_cut, dlr_max, p_threshold=None):
     real_ok = df.sbw_objectId.to_numpy() >= 0
     if (df.host_objectId.to_numpy() >= 0).any() and p_threshold:
         t, ok = P_TRUE[p_threshold], sbw_success(df, P_TRUE[p_threshold])
-        real = [(real_ok & ok, df, f"real SN, true host in the credible set (P $\\geq$ {t:g})", COLORS["sbw"], {"alpha": 0.6}),
-                (real_ok & ~ok, df, f"real SN, true host excluded (P < {t:g})", COLORS["dlr"], {"alpha": 0.6})]
+        real = [(real_ok & ok, df, "supernova, true host in the credible set", COLORS["sbw"], {"alpha": 0.6}),
+                (real_ok & ~ok, df, "supernova, true host excluded", COLORS["dlr"], {"alpha": 0.6})]
     else:   # no truth (DP2)
         real = [(real_ok, df, "real transient", COLORS["sbw"], {"alpha": 0.6})]
     for sel, d, lab, col, kw in real + [(rnd.sbw_objectId.to_numpy() >= 0, rnd, "random position", COLORS["agree"], {"histtype": "step", "lw": 1.5})]:
         aa.hist(lf(d)[sel], bins=edges, weights=np.full(sel.sum(), 1 / len(d)), color=col, label=lab, **kw)
     aa.set_xscale("log"); aa.set_yscale("log")
-    aa.set_xlabel("frac_light_beyond of the SBW most probable host (flb_best; < $10^{-4}$ in first bin)")
+    aa.set_xlabel(f"{S.FLB} (values below $10^{{-4}}$ in the first bin)")
     aa.set_ylabel("fraction of population per bin")
     aa.axvline(cut, color=COLORS["ref"], ls=":", lw=1)
-    aa.text(0.02, 0.97, f"no SBW host: real {100 * (~real_ok).mean():.2f}%, random {100 * (rnd.sbw_objectId < 0).mean():.2f}%",
+    aa.text(0.02, 0.97, f"no candidate: transients {100 * (~real_ok).mean():.2f}%, random {100 * (rnd.sbw_objectId < 0).mean():.2f}%",
             transform=aa.transAxes, va="top", fontsize=7)
-    aa.legend(fontsize=7, loc="upper left", bbox_to_anchor=(0, 0.92))
-    aa.set_title("(a) SBW hostless statistic", fontsize=9, loc="left")
+    aa.legend(loc="upper left", bbox_to_anchor=(0, 0.92))
+    S.panel(aa, "(a) SBW hostless statistic")
     # (b) SBW rejection vs threshold
     fb_real, fb_rand = sweep(df, rnd, RULES["flb_best"], FLB_GRID)
-    band(ab, FLB_GRID, 1 - fb_real[:, [0, 2, 1]], COLORS["sbw"], label="real SNe rejected")
+    band(ab, FLB_GRID, 1 - fb_real[:, [0, 2, 1]], COLORS["sbw"], label="supernovae rejected")
     band(ab, FLB_GRID, fb_rand, COLORS["agree"], ls="--", label="random positions rejected")
     j, jo = youden(df, rnd, "flb_best", FLB_GRID)
-    ab.plot(FLB_GRID, j, color="black", lw=1, label="Youden J = kept + rejected - 1")
-    ab.plot(jo["t_opt"], jo["J_max"], "v", color="black", ms=6, label=f"max J = {jo['J_max']:.3f} at t = {jo['t_opt']:.3g}")
+    ab.plot(FLB_GRID, j, color="black", lw=1, label="Youden $J$")
+    ab.plot(jo["t_opt"], jo["J_max"], "v", color="black", ms=6, label=f"maximum $J$ = {jo['J_max']:.3f} at {jo['t_opt']:.3g}")
     ab.set_xscale("log"); ab.set_ylim(0, 1.02); ab.axvline(cut, color=COLORS["ref"], ls=":", lw=1)
-    ab.set_xlabel("threshold t (hostless if flb_best < t or no SBW host)"); ab.set_ylabel("fraction rejected as hostless")
-    ab.legend(fontsize=7, loc="upper left"); ab.set_title("(b) SBW: flb_best < t", fontsize=9, loc="left")
+    ab.set_xlabel(f"threshold on {S.FLB}"); ab.set_ylabel("fraction rejected as hostless")
+    ab.legend(loc="upper left"); S.panel(ab, f"(b) SBW: hostless below the threshold")
     # (c) DLR rejection vs threshold
     dd_real, dd_rand = sweep(df, rnd, RULES["d_dlr_min"], DLR_GRID)
-    band(ac, DLR_GRID, 1 - dd_real[:, [0, 2, 1]], COLORS["dlr"], label="real SNe rejected")
+    band(ac, DLR_GRID, 1 - dd_real[:, [0, 2, 1]], COLORS["dlr"], label="supernovae rejected")
     band(ac, DLR_GRID, dd_rand, COLORS["agree"], ls="--", label="random positions rejected")
     j, jo = youden(df, rnd, "d_dlr_min", DLR_GRID)
-    ac.plot(DLR_GRID, j, color="black", lw=1, label="Youden J = kept + rejected - 1")
-    ac.plot(jo["t_opt"], jo["J_max"], "v", color="black", ms=6, label=f"max J = {jo['J_max']:.3f} at t = {jo['t_opt']:.3g}")
+    ac.plot(DLR_GRID, j, color="black", lw=1, label="Youden $J$")
+    ac.plot(jo["t_opt"], jo["J_max"], "v", color="black", ms=6, label=f"maximum $J$ = {jo['J_max']:.3f} at {jo['t_opt']:.3g}")
     ac.set_ylim(0, 1.02); ac.axvline(dmax, color=COLORS["ref"], ls=":", lw=1)
-    ac.set_xlabel("threshold t (hostless if $d_{DLR,\\min}$ > t)"); ac.set_ylabel("fraction rejected as hostless")
-    ac.legend(fontsize=7, loc="center right"); ac.set_title("(c) DLR: $d_{DLR,\\min}$ > t", fontsize=9, loc="left")
+    ac.set_xlabel(f"threshold on the smallest {S.DDLR}"); ac.set_ylabel("fraction rejected as hostless")
+    ac.legend(loc="center right"); S.panel(ac, "(c) DLR: hostless above the threshold")
     # (d) ROC
     fm_real, fm_rand = sweep(df, rnd, RULES["flb_max"], FLB_GRID)
-    for (re_, ra_), lab, col, ls in [((fb_real, fb_rand), "SBW, flb_best", COLORS["sbw"], "-"),
-                                     ((fm_real, fm_rand), "SBW, flb_max", COLORS["sbw"], "--"),
-                                     ((dd_real, dd_rand), "DLR, $d_{DLR,\\min}$", COLORS["dlr"], "-")]:
+    for (re_, ra_), lab, col, ls in [((fb_real, fb_rand), f"SBW, {S.FLB}", COLORS["sbw"], "-"),
+                                     ((fm_real, fm_rand), "SBW, largest $f_{\\mathrm{lb}}$ of any candidate", COLORS["sbw"], "--"),
+                                     ((dd_real, dd_rand), f"DLR, smallest {S.DDLR}", COLORS["dlr"], "-")]:
         ad.plot(re_[:, 0], ra_[:, 0], color=col, ls=ls, label=lab)
-    for rule, t, col, lab in [("flb_best", cut, COLORS["sbw"], f"flb_best = {cut:g}"),
-                              ("d_dlr_min", dmax, COLORS["dlr"], f"$d_{{DLR}}$ = {dmax:g}")]:
+    for rule, t, col, lab in [("flb_best", cut, COLORS["sbw"], f"{S.FLB} = {cut:g}"),
+                              ("d_dlr_min", dmax, COLORS["dlr"], f"{S.DDLR} = {dmax:g}")]:
         k = (~RULES[rule](df, t)).mean(); r = RULES[rule](rnd, t).mean()
         ad.plot(k, r, "o", color=col, ms=6, mec="black", mew=0.6, label=f"{lab}: kept {100 * k:.1f}%, rejected {100 * r:.1f}%")
     for rule, col in (("flb_best", COLORS["sbw"]), ("d_dlr_min", COLORS["dlr"])):   # frozen DP0.2 J optima
         t = DP02_OPTIMA[rule]
         k = (~RULES[rule](df, t)).mean(); r = RULES[rule](rnd, t).mean()
         ad.plot(k, r, "D", color="none", ms=6, mec=col, mew=1.2,
-                label=f"DP0.2 J optimum {'flb_best' if rule == 'flb_best' else '$d_{DLR}$'} = {t:g}: "
+                label=f"DC2 optimum {S.FLB if rule == 'flb_best' else S.DDLR} = {t:.3g}: "
                       f"kept {100 * k:.1f}%, rejected {100 * r:.1f}%")
-    ad.set_xlabel("fraction of real SNe kept (have a host)"); ad.set_ylabel("fraction of random positions rejected")
+    ad.set_xlabel("fraction of transients kept"); ad.set_ylabel("fraction of random positions rejected")
     kept_min = min((~RULES[r](df, t)).mean() for r, t in (("flb_best", cut), ("d_dlr_min", dmax)))
     ad.set_xlim(0.8 if kept_min > 0.85 else 0.5, 1.002); ad.set_ylim(0, 1.02)
-    ad.legend(fontsize=7, loc="lower left"); ad.set_title("(d) hostless indicators compared", fontsize=9, loc="left")
-    fig.suptitle(f"Hostless indicators on {LABEL['tier']}: {len(df):,} real SNe vs {len(rnd):,} random positions\n" + subtitle(df), fontsize=8)
-    fig.tight_layout(); fig.savefig(out); plt.close(fig)
+    ad.legend(fontsize=S.SMALL, loc="lower left"); S.panel(ad, "(d) the two statistics compared")
+    fig.suptitle(f"{LABEL['tier']}: {len(df):,} transients and {len(rnd):,} random positions")
+    S.save(fig, out)
 
 
 # ---------------------------------------------------------------- credible sets
@@ -565,32 +547,30 @@ def credible_set(df, out):
     r, topk = credible_sets(df)
     kn = knee(r)
     ylo = min(0.8, np.floor(min(r.coverage.min(), min(k["coverage"] for k in topk)) * 20) / 20)
-    fig, (aa, ab) = plt.subplots(1, 2, figsize=(8.6, 3.6))
-    aa.plot(r.t, r.coverage, color=COLORS["sbw"], label="coverage, true host usable (rung 4)")
-    aa.plot(r.t, r.coverage_sample, color=COLORS["sbw"], ls="--", lw=1, label="coverage, whole sample (rung 2)")
+    fig, (aa, ab) = plt.subplots(1, 2, figsize=(S.FULL, 2.6))
+    aa.plot(r.t, r.coverage, color=COLORS["sbw"], label="coverage, usable-host subset")
+    aa.plot(r.t, r.coverage_sample, color=COLORS["sbw"], ls="--", lw=0.9, label="coverage, whole sample")
     aa.set_xscale("log"); aa.set_ylim(ylo, 1.002)
-    aa.set_xlabel("threshold t (set = candidates with $P_{\\mathrm{SBW}}$ > t)"); aa.set_ylabel("fraction of SNe with the true host in the set")
+    aa.set_xlabel(f"threshold $t$ on {S.PSBW}"); aa.set_ylabel("fraction with the true host in the set")
     at = aa.twinx()
     at.plot(r.t, r.mean_size, color=COLORS["agree"], ls=":", label="mean set size (right axis)")
     at.set_ylabel("mean set size"); at.grid(False); at.spines["right"].set_visible(True)
     for t in T_MARK:
-        aa.axvline(t, color=COLORS["ref"], ls=":", lw=1)
+        aa.axvline(t, color=COLORS["ref"], ls=":", lw=0.8)
     h1, l1 = aa.get_legend_handles_labels(); h2, l2 = at.get_legend_handles_labels()
-    aa.legend(h1 + h2, l1 + l2, fontsize=7, loc="lower left")
-    aa.set_title("(a) coverage and set size versus threshold", fontsize=9, loc="left")
-    ab.plot(r.mean_size, r.coverage, color=COLORS["sbw"], label="{P > t}, t = 0.001 ... 0.5")
+    aa.legend(h1 + h2, l1 + l2, loc="lower left")
+    S.panel(aa, f"(a) {LABEL['tier']}: coverage and set size")
+    ab.plot(r.mean_size, r.coverage, color=COLORS["sbw"], label=f"{S.PSBW} > $t$, $t$ from 0.001 to 0.5")
     for t, mk in zip(T_MARK, ("o", "s")):
         q = credible_sets(df, [t])[0].iloc[0]
-        ab.plot(q.mean_size, q.coverage, mk, color=COLORS["sbw"], mec="black", mew=0.6, ms=6,
-                label=f"t = {t:g}: coverage {100 * q.coverage:.2f}%, size {q.mean_size:.2f}")
-    ab.plot(kn["mean_size"], kn["coverage"], "v", color="black", ms=6, label=f"knee: t = {kn['t']:.3g}")
-    ab.plot([k["mean_size"] for k in topk], [k["coverage"] for k in topk], "D-", color=COLORS["agree"], ms=4, lw=0.8,
-            label="top-k, k = " + ", ".join(f"{k['k']}: {100 * k['coverage']:.2f}%" for k in topk))
+        ab.plot(q.mean_size, q.coverage, mk, color=COLORS["sbw"], mec="black", mew=0.5, ms=5, label=f"$t$ = {t:g}")
+    ab.plot(kn["mean_size"], kn["coverage"], "v", color="black", ms=5, label=f"knee, $t$ = {kn['t']:.3f}")
+    ab.plot([k["mean_size"] for k in topk], [k["coverage"] for k in topk], "D-", color=COLORS["agree"], ms=3.5, lw=0.8,
+            label="the 1, 2 and 3 most probable")
     ab.set_xlabel("mean set size"); ab.set_ylabel("coverage"); ab.set_ylim(ylo, 1.002)
-    ab.legend(fontsize=7, loc="lower right"); ab.set_title("(b) coverage versus set size", fontsize=9, loc="left")
-    fig.suptitle(f"SBW credible sets on {LABEL['tier']} truth, rung 4 (dashed: whole sample, an absent or cut true host is not covered)\n"
-                 + subtitle(at_rung(df)), fontsize=8)
-    fig.tight_layout(); fig.savefig(out); plt.close(fig)
+    ab.set_xscale("log"); ab.set_xticks([1, 1.5, 2, 3], ["1", "1.5", "2", "3"]); ab.minorticks_off()
+    ab.legend(loc="lower right"); S.panel(ab, "(b) coverage against set size")
+    S.save(fig, out)
 
 
 def main(argv=None):
