@@ -2,10 +2,10 @@
   "schema_version": 1,
   "output_id": "ou24_calibration_by_band",
   "universe_id": "baseline",
-  "recipe": "python src/dp02_sweep.py band --sample results/baseline/ou24_sample.parquet --candidates results/baseline/ou24_candidates.parquet --profile exponential --search-radius r30 --dlr-max d4 --dlr-radius moments --extendedness ext05 --candidate-quality none --hostless-cut flb01 --p-threshold p005 --output results/baseline/ou24_calibration_by_band.pdf",
-  "definition_version": "sha256:35c64af3fc5492e1388b74388a7683c97e979924d9be59d634f427da98c37e53",
+  "recipe": "python src/dp02_sweep.py band --tier ou24 --sample results/baseline/ou24_sample.parquet --candidates results/baseline/ou24_candidates.parquet --profile exponential --search-radius r30 --dlr-max d4 --dlr-radius moments --extendedness ext05 --candidate-quality none --hostless-cut flb01 --p-threshold p005 --output results/baseline/ou24_calibration_by_band.pdf",
+  "definition_version": "sha256:92009d15f9b386ce3c0c65a2e7d21e80f647cd3bcbab1a7a743f7221f166f036",
   "env_version": "sha256:46f8eaca660cd29fa092a65ea2e5d50b6fa392f4bc7207c967bb4a3d0b5cfd7b",
-  "data_version": "sha256:adcc37e8238b36ca8ff11a46c7d76d2abed6bd3d36c40a32a8956b0361c7a2d7",
+  "data_version": "sha256:5c9de78ece6a4408e1a5b5d934f1f28501dac6460f16a629ddd3668e81e57e1a",
   "decisions": {
     "sbw_profile": "exponential",
     "search_radius": "r30",
@@ -18,9 +18,10 @@
   },
   "input_versions": {
     "ou24_sample": "sha256:e40f0552d6965a6a040e50c90522659f3dfe8a90b386591970606276c17b3ffd",
-    "ou24_candidates": "sha256:b1e4a4704fa9bed1acafe0f9b1fc8370160dd7884af1005b5c01f67dabfb0425"
+    "ou24_candidates": "sha256:b1e4a4704fa9bed1acafe0f9b1fc8370160dd7884af1005b5c01f67dabfb0425",
+    "paper_style_script": "sha256:0d0cbac07dabe57ffc66e37df411b26e050ccb9e208fe58a167eb46d09cbfcdf"
   },
-  "git_sha": "38033a0da73f686719ca3982bdc66664d9f21cd9",
+  "git_sha": "75178f11fbfbba8973631b01cff09d41259c2ac2",
   "git_remote": "/global/cfs/cdirs/m1727/cstone/host_association/paper.git",
   "lc_version": "0.5.0",
   "hermeticity": {
@@ -30,8 +31,8 @@
     "landlock_abi": null,
     "exec_allowlist_version": null
   },
-  "started_at": "2026-11-04T20:30:13.564+00:00",
-  "finished_at": "2026-11-04T20:33:32.740+00:00",
+  "started_at": "2026-12-01T16:28:42.548+00:00",
+  "finished_at": "2026-12-01T16:32:13.819+00:00",
   "uv_version": "0.13.5",
   "image": null
 }
