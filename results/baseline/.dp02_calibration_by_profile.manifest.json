@@ -5,7 +5,7 @@
   "recipe": "python src/dp02_sweep.py profile --sample results/baseline/dp02_sample.parquet --candidates results/baseline/dp02_candidates.parquet --band r --search-radius r30 --dlr-max d4 --dlr-radius moments --extendedness ext05 --candidate-quality none --hostless-cut flb01 --p-threshold p005 --output results/baseline/dp02_calibration_by_profile.pdf",
   "definition_version": "sha256:4be5e926f6265aa3f818385f7ac790a29dc21b3d7c76c28989ae82c8c5f8a04e",
   "env_version": "sha256:46f8eaca660cd29fa092a65ea2e5d50b6fa392f4bc7207c967bb4a3d0b5cfd7b",
-  "data_version": "sha256:d0973f0e766b7a9bb0d8ecaed05f5fa7e0efd66b50b21d877c56a9f8c9dff076",
+  "data_version": "sha256:5be5291659ea23715743da14e08d0fadae558cdfc8527bd0f5b03519dde5441e",
   "decisions": {
     "band": "r",
     "search_radius": "r30",
@@ -19,9 +19,9 @@
   "input_versions": {
     "dp02_sample": "sha256:9218cceddb29697d71a23dd68b386cba5ff5f1f3e2f2f97c9b0457a7bf39f578",
     "dp02_candidates": "sha256:ff54db1e6424ec960b1dcc195b71b9c7d14ecf02f17e93068bc6e9caa122d9f1",
-    "paper_style_script": "sha256:0d0cbac07dabe57ffc66e37df411b26e050ccb9e208fe58a167eb46d09cbfcdf"
+    "paper_style_script": "sha256:2e0ad96a13e51553ffea8de772dc798aed09a6daaa5a53faecdc104ee132be01"
   },
-  "git_sha": "75178f11fbfbba8973631b01cff09d41259c2ac2",
+  "git_sha": "a0e9ecff993e60c1fd8a763efd8c8ee028cfdcd4",
   "git_remote": "/global/cfs/cdirs/m1727/cstone/host_association/paper.git",
   "lc_version": "0.5.0",
   "hermeticity": {
@@ -31,8 +31,8 @@
     "landlock_abi": null,
     "exec_allowlist_version": null
   },
-  "started_at": "2026-12-01T16:37:13.006+00:00",
-  "finished_at": "2026-12-01T16:39:00.815+00:00",
+  "started_at": "2026-12-01T17:16:30.256+00:00",
+  "finished_at": "2026-12-01T17:18:15.678+00:00",
   "uv_version": "0.13.5",
   "image": null
 }
