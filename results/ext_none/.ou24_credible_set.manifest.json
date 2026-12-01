@@ -5,13 +5,14 @@
   "recipe": "python src/dp02_fig.py credible_set --tier ou24 --dp02-credible-metrics results/ext_none/dp02_credible_set_metrics.json --associations results/ext_none/ou24_associations.parquet --output results/ext_none/ou24_credible_set.pdf",
   "definition_version": "sha256:5cf893a8a4c5eadc2c0d2f3956f7351bc4970932a1e3518af965556bb5aadf3d",
   "env_version": "sha256:46f8eaca660cd29fa092a65ea2e5d50b6fa392f4bc7207c967bb4a3d0b5cfd7b",
-  "data_version": "sha256:08fb4558525645c703c0b2636d34c94f1a78d1adc37f26a0522085c7682361b2",
+  "data_version": "sha256:f88b9c32cc3b56722aadfa1c279358da1a3aaa9bc4da3d70bb7b9cb4af96d2ad",
   "decisions": {},
   "input_versions": {
     "ou24_associations": "sha256:111e1ab25ccc7c2453e518770f32b9dc170daa80f0f0e707a7e440b5d3eb90ee",
-    "dp02_credible_set_metrics": "sha256:741982e66fa9d7b9f97b58045e271d0283662a9f2bfed2bd573934fde2392fb0"
+    "dp02_credible_set_metrics": "sha256:741982e66fa9d7b9f97b58045e271d0283662a9f2bfed2bd573934fde2392fb0",
+    "paper_style_script": "sha256:2e0ad96a13e51553ffea8de772dc798aed09a6daaa5a53faecdc104ee132be01"
   },
-  "git_sha": "b6ee15a3dffe452834f4f60a8d7cf9fb60ee33ac",
+  "git_sha": "b0019f590ac45e06980e0b1f33aaa9e1060e34f0",
   "git_remote": "/global/cfs/cdirs/m1727/cstone/host_association/paper.git",
   "lc_version": "0.5.0",
   "hermeticity": {
@@ -21,8 +22,8 @@
     "landlock_abi": null,
     "exec_allowlist_version": null
   },
-  "started_at": "2026-11-03T10:15:53.431+00:00",
-  "finished_at": "2026-11-03T10:19:02.015+00:00",
+  "started_at": "2026-12-01T17:39:32.503+00:00",
+  "finished_at": "2026-12-01T17:39:55.302+00:00",
   "uv_version": "0.13.5",
   "image": null
 }
