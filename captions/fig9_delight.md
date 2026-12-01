@@ -1,7 +1,7 @@
 # Fig 9. SBW, DLR and DELIGHT on the DP2 deep-drilling transients
 
 ## Outputs
-- `results/baseline/dp2_cross_method_matrix.pdf` (content on this machine); made at commit `87f3a9b7` with `python src/cross_method_matrix.py --metrics results/baseline/dp2_cross_method_metrics.json --subset all --output results/baseline/dp2_cross_method_matrix.pdf`
+- `results/baseline/dp2_cross_method_matrix.pdf` (content on this machine); made at commit `a0e9ecff` with `python src/cross_method_matrix.py --metrics results/baseline/dp2_cross_method_metrics.json --subset all --output results/baseline/dp2_cross_method_matrix.pdf`
 - `results/baseline/dp2_cross_method_metrics.json` (content on this machine); made at commit `a4299e50` with `python src/dp2_cross_method.py metrics --associations results/baseline/dp2_ddf_associations.parquet --candidates results/baseline/dp2_ddf_candidates.parquet --delight data/dp2_delight_yjkang_index.csv --reference-match pos_1arcsec --hostless-cut flb01 --p-threshold p005 --kang-ls-id-shift 20 --workers 16 --output results/baseline/dp2_cross_method_metrics.json`
   - decisions in the recipe: reference_match = pos_1arcsec, sbw_hostless_cut = flb01, p_true_threshold = p005
 - `results/baseline/dp2_ddf_sample.parquet` (annex pointer here; content on the machine that made it); made at commit `51552d94` with `python src/dp2_sample.py --index data/dp2_sn_candidates_index.csv --legacy-sweeps data/legacy_dr10_sweeps_index.csv --sample parsnip_ddf_clean --record-decisions --output results/baseline/dp2_ddf_sample.parquet`

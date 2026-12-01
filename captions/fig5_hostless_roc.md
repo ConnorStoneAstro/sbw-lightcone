@@ -1,7 +1,7 @@
 # Fig 5. Hostless indicators on every tier (ROC)
 
 ## Outputs
-- `results/baseline/hostless_roc_tiers.pdf` (content on this machine); made at commit `38033a0d` with `python src/roc_tiers.py --dp02 results/baseline/dp02_hostless_metrics.json --ou24 results/baseline/ou24_hostless_metrics.json --des results/baseline/des_hostless_metrics.json --dp2 results/baseline/dp2_hostless_metrics.json --hostless-cut flb01 --dlr-max d4 --output results/baseline/hostless_roc_tiers.pdf`
+- `results/baseline/hostless_roc_tiers.pdf` (content on this machine); made at commit `a0e9ecff` with `python src/roc_tiers.py --dp02 results/baseline/dp02_hostless_metrics.json --ou24 results/baseline/ou24_hostless_metrics.json --des results/baseline/des_hostless_metrics.json --dp2 results/baseline/dp2_hostless_metrics.json --hostless-cut flb01 --dlr-max d4 --output results/baseline/hostless_roc_tiers.pdf`
   - decisions in the recipe: sbw_hostless_cut = flb01, dlr_max = d4
 - `results/baseline/dp02_hostless_metrics.json` (content on this machine); made at commit `38033a0d` with `python src/dp02_fig.py hostless_metrics --tier dp02 --dp02-hostless-metrics own --associations results/baseline/dp02_associations.parquet --random results/baseline/dp02_random_associations.parquet --p-threshold p005 --output results/baseline/dp02_hostless_metrics.json`
   - decisions in the recipe: p_true_threshold = p005

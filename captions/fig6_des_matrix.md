@@ -1,7 +1,7 @@
 # Fig 6. DES-SN5YR: SBW and DLR against the published host
 
 ## Outputs
-- `results/baseline/des_agreement_matrix.pdf` (content on this machine); made at commit `baa8db69` with `python src/des_run.py fig agreement_matrix --survivors-only --tier des --associations results/baseline/des_associations.parquet --random results/baseline/des_random_associations.parquet --hostless-cut flb01 --p-threshold p005 --output results/baseline/des_agreement_matrix.pdf`
+- `results/baseline/des_agreement_matrix.pdf` (content on this machine); made at commit `525e2518` with `python src/des_run.py fig agreement_matrix --survivors-only --tier des --associations results/baseline/des_associations.parquet --random results/baseline/des_random_associations.parquet --hostless-cut flb01 --p-threshold p005 --output results/baseline/des_agreement_matrix.pdf`
   - decisions in the recipe: sbw_hostless_cut = flb01, p_true_threshold = p005
 - `results/baseline/des_recovery.json` (content on this machine); made at commit `5e2bc9dd` with `python src/des_run.py recovery --associations results/baseline/des_associations.parquet --random results/baseline/des_random_associations.parquet --sample results/baseline/des_sample.parquet --sweep results/baseline/des_association_sweep.parquet --hostless-cut flb01 --p-threshold p005 --output results/baseline/des_recovery.json`
   - decisions in the recipe: sbw_hostless_cut = flb01, p_true_threshold = p005

@@ -1,9 +1,9 @@
 # Fig 3. SBW probability of the true host against DLR, on SNe whose true host is usable (DP0.2 and OU2024)
 
 ## Outputs
-- `results/baseline/dp02_agreement_matrix.pdf` (content on this machine); made at commit `a4299e50` with `python src/dp02_fig.py agreement_matrix --survivors-only --associations results/baseline/dp02_associations.parquet --random results/baseline/dp02_random_associations.parquet --hostless-cut flb01 --p-threshold p005 --output results/baseline/dp02_agreement_matrix.pdf`
+- `results/baseline/dp02_agreement_matrix.pdf` (content on this machine); made at commit `a0e9ecff` with `python src/dp02_fig.py agreement_matrix --survivors-only --associations results/baseline/dp02_associations.parquet --random results/baseline/dp02_random_associations.parquet --hostless-cut flb01 --p-threshold p005 --output results/baseline/dp02_agreement_matrix.pdf`
   - decisions in the recipe: sbw_hostless_cut = flb01, p_true_threshold = p005
-- `results/baseline/ou24_agreement_matrix.pdf` (content on this machine); made at commit `a4299e50` with `python src/dp02_fig.py agreement_matrix --survivors-only --tier ou24 --associations results/baseline/ou24_associations.parquet --random results/baseline/ou24_random_associations.parquet --hostless-cut flb01 --p-threshold p005 --output results/baseline/ou24_agreement_matrix.pdf`
+- `results/baseline/ou24_agreement_matrix.pdf` (content on this machine); made at commit `a0e9ecff` with `python src/dp02_fig.py agreement_matrix --survivors-only --tier ou24 --associations results/baseline/ou24_associations.parquet --random results/baseline/ou24_random_associations.parquet --hostless-cut flb01 --p-threshold p005 --output results/baseline/ou24_agreement_matrix.pdf`
   - decisions in the recipe: sbw_hostless_cut = flb01, p_true_threshold = p005
 
 ## Sample
