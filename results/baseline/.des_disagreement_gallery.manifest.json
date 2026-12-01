@@ -5,17 +5,17 @@
   "recipe": "bash -c 'T=$TMPDIR; [ -n \"$T\" ] || T=/tmp; python src/des_gallery.py results/baseline/des_disagreement_cases.csv --ellipse-scale 4 --output results/baseline/des_disagreement_gallery.pdf --band r --size 30 --ncol 4 --per-page 12 --cache-dir \"$T/des_cutouts\"'",
   "definition_version": "sha256:ccf4e3ff6c3a7ca6b13e4cf582d2b90101fd48277024f347f4548bfffd5152b5",
   "env_version": "sha256:46f8eaca660cd29fa092a65ea2e5d50b6fa392f4bc7207c967bb4a3d0b5cfd7b",
-  "data_version": "sha256:40e0c38e036a0dd29fbb9b52ba6bb2783cfb1fb290455027589de9bcfac19d0b",
+  "data_version": "sha256:6a69ed0c4c88c0e7935f08f013de3658e1b3a0423b8d82b3ce2d445ffc8fa4a0",
   "decisions": {
     "band": "r"
   },
   "input_versions": {
     "des_disagreement_cases": "sha256:d6987956b18a4989d448f970a5faceb129ff0a46f6e89b516cef378d8a86d78f",
-    "dp02_gallery_script": "sha256:9a313078edacd83de99353dd15b4fe42568aceb71c2fbc859d2d9a0484b9a001",
-    "paper_style_script": "sha256:0d0cbac07dabe57ffc66e37df411b26e050ccb9e208fe58a167eb46d09cbfcdf",
+    "dp02_gallery_script": "sha256:fbe925c64195a5a00d1573e3663d7794a2ceb839c06c024c9e1827e5f2ed0d87",
+    "paper_style_script": "sha256:2e0ad96a13e51553ffea8de772dc798aed09a6daaa5a53faecdc104ee132be01",
     "des_gallery_script": "sha256:e1e0c2df4cab9816497408bd13a6488d54a36d80192ab83e03a4131c09accf95"
   },
-  "git_sha": "3d18dda6591f7a51e6f8767a57d13a726ec2c6cc",
+  "git_sha": "8782408f979ff409b9c9ce39364b0b7c0da92a3f",
   "git_remote": "git@github.com:ConnorStoneAstro/sbw-lightcone.git",
   "lc_version": "0.5.0",
   "hermeticity": {
@@ -25,8 +25,8 @@
     "landlock_abi": 4,
     "exec_allowlist_version": 1
   },
-  "started_at": "2026-12-01T16:21:48.672+00:00",
-  "finished_at": "2026-12-01T16:22:27.708+00:00",
+  "started_at": "2026-12-01T16:45:23.852+00:00",
+  "finished_at": "2026-12-01T16:46:12.552+00:00",
   "uv_version": "0.13.5",
   "image": null
 }
