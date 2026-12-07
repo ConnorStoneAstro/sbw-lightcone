@@ -1009,3 +1009,20 @@ Scoping was done on 2026-10-26 with Connor Stone. State of play:
   stale with the old styling; it is not a paper figure.
   The bibliography of the draft is exported from SciX with the API key in
   `~/.ads/dev_key` (search by DOI, export BibTeX, re-key).
+- **MyST report (7 Dec 2026).** `index.md` and `references.bib` are written
+  by `python draft/tex2myst.py` from `draft/sbw_paper.tex` (needs pandoc);
+  edit the draft and rerun, do not edit `index.md` by hand. Each
+  `\includegraphics` becomes `:::{astra} outputs.<id>` (the file stem must be
+  an output id), each table a MyST table, and the 14 decisions are embedded
+  as cards after the configuration table in Appendix G. Sections are numbered
+  by the script (appendices get letters), figures, tables and equations by
+  MyST. `myst build` to check (no `⛔️` lines), `myst start` to preview,
+  `myst build --html` for the static site, which copies every output file,
+  the parquet tables included (about 380 MB), into `_build/html`.
+  MySTRA is pinned to v0.0.8 in `myst.yml`. Not done: the numbers in the
+  prose and tables are typed, not bound. Binding them needs one new output,
+  a `paper_numbers` csv (`key,display`) made from the metric JSONs, which
+  `{astra:value}` can read (it cannot read the nested JSON metrics, and it
+  has no formatting beyond significant figures); that output spans all four
+  tiers, so it has to be materialized where DES and the simulations are
+  both current.
