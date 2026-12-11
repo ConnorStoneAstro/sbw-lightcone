@@ -176,11 +176,11 @@ universe unless stated.
   `results/baseline/dp02_miss_accounting_fig.pdf`,
   `results/baseline/ou24_miss_accounting_fig.pdf`; numbers in
   `results/baseline/{dp02,ou24}_miss_accounting.json` (`placement`,
-  `ladder`); caption `captions/fig1_placement.md`. One stacked bar per
-  method over the detectable SNe: hosted with the true host, the two
-  wrong-host causes, the two rejected causes; the fraction of hosted SNe
-  beside the wrong-host segments; hosted fraction and contamination under
-  the bar. Message: SBW's real misses are a small fraction of a percent
+  `ladder`); caption `captions/fig1_placement.md`. One two-ring pie
+  per simulation over the detectable SNe (SBW outer ring, DLR inner,
+  aligned on the boundary between recovered and real miss): hosted with
+  the true host, the two wrong-host causes, the two rejected causes;
+  percentages of the sample, hosted fraction and contamination in the key. Message: SBW's real misses are a small fraction of a percent
   against DLR's few percent; the contamination of a hosted sample is set
   by the catalogue, not the method, and the hostless cut is what keeps
   it small; the wrong-host fraction inside "true host not in the object
