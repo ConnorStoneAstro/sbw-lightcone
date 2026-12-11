@@ -67,6 +67,12 @@ inputs:
     description: >-
       The script that draws Fig 9, declared as an input of dp2_cross_method_matrix
       so a layout edit remakes it (4 Nov 2026).
+  - id: placement_pie_script
+    type: data
+    source: src/placement_pie.py
+    description: >-
+      The script that draws the placement figure (two-ring pie), declared so that a change to it remakes the
+      two placement figures and nothing else.
   - id: paper_style_script
     type: data
     source: src/paper_style.py
@@ -750,23 +756,24 @@ outputs:
     type: figure
     format: pdf
     description: >-
-      Fig 1 of the paper, "How SNe are placed with a host" (one panel, 2 Nov
-      2026): for SBW and DLR a stacked bar over the detectable SNe (the
-      sample) of hosted with the true host, hosted with a wrong host because
-      the true host was not in the object table, hosted with a wrong host
-      although the true host was available (a real miss), rejected although
-      the true host was available (the hostless cut fired), and rejected with
-      the true host not in the object table; beside the bar each fraction of
-      the sample and, for the two wrong-host outcomes, the fraction of the
-      hosted SNe, which is the contamination a user of the hosted sample
-      meets; under each bar the hosted fraction and the contamination. Drawn
-      from the placement block of dp02_miss_accounting. The earlier panels
-      (conditional loss per stage, candidate_quality sweep) are gone; the
-      sequential cat1-cat4 accounting stays in the json.
-    inputs: [dp02_miss_accounting, dp02_miss_script, paper_style_script]
+      Fig 1 of the paper, "Where every supernova goes" (two-ring pie, 10 Dec
+      2026; a stacked bar before): the detectable SNe (the sample) divided
+      into hosted with the true host recovered, hosted with a wrong host
+      although the true host was available (a real miss), hosted with a wrong
+      host because the true host was not in the object table, rejected
+      although the true host was available (the hostless cut fired), and
+      rejected with the true host not in the object table; SBW on the outer
+      ring and DLR on the inner, both starting at twelve o'clock with the
+      recovered SNe and running clockwise, so the boundary between recovered
+      and real miss is at the same place on both rings (marked with a line).
+      The key beside the pie gives each outcome as a percentage of the sample
+      for both methods, then the hosted fraction and the contamination (wrong
+      hosts of either cause over hosted SNe). Drawn from the placement block
+      of dp02_miss_accounting by src/placement_pie.py.
+    inputs: [dp02_miss_accounting, placement_pie_script, paper_style_script]
     decisions: []
     recipe:
-      command: python src/dp02_miss.py figure --legend outside --accounting {inputs.dp02_miss_accounting} --output {output}
+      command: python src/placement_pie.py --accounting {inputs.dp02_miss_accounting} --output {output}
   - id: dp02_credible_set
     type: figure
     format: pdf
@@ -1141,11 +1148,11 @@ outputs:
   - id: ou24_miss_accounting_fig
     type: figure
     format: pdf
-    description: As dp02_miss_accounting_fig for OU2024 (one panel, hosted / rejected placement), drawn from ou24_miss_accounting.
-    inputs: [ou24_miss_accounting, dp02_miss_script, paper_style_script]
+    description: As dp02_miss_accounting_fig for OU2024 (two-ring placement pie), drawn from ou24_miss_accounting.
+    inputs: [ou24_miss_accounting, placement_pie_script, paper_style_script]
     decisions: []
     recipe:
-      command: python src/dp02_miss.py figure --legend outside --accounting {inputs.ou24_miss_accounting} --output {output}
+      command: python src/placement_pie.py --accounting {inputs.ou24_miss_accounting} --output {output}
   - id: ou24_offset_diagnostic
     type: figure
     format: pdf
