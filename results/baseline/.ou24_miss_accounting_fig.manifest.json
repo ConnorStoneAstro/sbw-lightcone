@@ -2,17 +2,17 @@
   "schema_version": 1,
   "output_id": "ou24_miss_accounting_fig",
   "universe_id": "baseline",
-  "recipe": "python src/dp02_miss.py figure --legend outside --accounting results/baseline/ou24_miss_accounting.json --output results/baseline/ou24_miss_accounting_fig.pdf",
-  "definition_version": "sha256:1fdf9549e34ae3b0fca765ae94590e954d95e1cce82ad56fb0df6a1b79ada880",
+  "recipe": "python src/placement_pie.py --accounting results/baseline/ou24_miss_accounting.json --output results/baseline/ou24_miss_accounting_fig.pdf",
+  "definition_version": "sha256:78b7e8af7b354a2d194e22e4e9777a47cd0e5657dc70c08b8372b1c694f5e96e",
   "env_version": "sha256:46f8eaca660cd29fa092a65ea2e5d50b6fa392f4bc7207c967bb4a3d0b5cfd7b",
-  "data_version": "sha256:e8413dc320cd274ea5d84d5751dae5da3b1512b192dc6420070e66a86d74fcbb",
+  "data_version": "sha256:f6a9377421ed0d2f7c7ef6f940701342f410877080e56d64b052d1a92647ecdc",
   "decisions": {},
   "input_versions": {
     "ou24_miss_accounting": "sha256:83d9cc726f7bfdfcb3625555c279429c52bd2fad3a850fff175f2bf83a47c04c",
-    "dp02_miss_script": "sha256:617a4d8024d9224a1355ce9caf460c562dbd414c4e291ebc6f73d23cf015a33a",
+    "placement_pie_script": "sha256:fe6839364c1dbc13ec6bbb66d5a90474911d65cf4a6d3b2900072aeeb9600d3b",
     "paper_style_script": "sha256:2e0ad96a13e51553ffea8de772dc798aed09a6daaa5a53faecdc104ee132be01"
   },
-  "git_sha": "a0e9ecff993e60c1fd8a763efd8c8ee028cfdcd4",
+  "git_sha": "21adb0f8fcf9c23e52b7ac3fe76f79ccdc13ffca",
   "git_remote": "/global/cfs/cdirs/m1727/cstone/host_association/paper.git",
   "lc_version": "0.5.0",
   "hermeticity": {
@@ -22,8 +22,8 @@
     "landlock_abi": null,
     "exec_allowlist_version": null
   },
-  "started_at": "2026-12-01T17:01:52.624+00:00",
-  "finished_at": "2026-12-01T17:02:17.203+00:00",
+  "started_at": "2026-12-11T01:59:51.358+00:00",
+  "finished_at": "2026-12-11T02:00:09.841+00:00",
   "uv_version": "0.13.5",
   "image": null
 }
